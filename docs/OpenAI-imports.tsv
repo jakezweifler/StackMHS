@@ -1,0 +1,751 @@
+module	direct_imports
+Geo.Betti.Spaces	Mathlib.Topology.Homotopy.LocallyContractible Mathlib.Analysis.Convex.Contractible Mathlib.Analysis.Normed.Module.Convex
+Geo.Point.Basic	Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+Geo.An.Basic	Geo.Point.Basic Mathlib.Analysis.Complex.Basic
+Geo.Point.SFT	Geo.Point.Basic Mathlib.AlgebraicGeometry.Morphisms.FiniteType Mathlib.AlgebraicGeometry.Morphisms.Separated
+Geo.An.Arrow	Geo.An.Basic Geo.Point.SFT
+Geo.Betti.AnRegular	Geo.Betti.Spaces Geo.An.Arrow
+Geo.Topos.Defs	Mathlib.Algebra.Category.Grp.Basic
+Geo.Topos.Basic	Geo.Topos.Defs
+Geo.Topos.Geom	Geo.Topos.Basic
+Geo.Topos.Assoc	Geo.Topos.Geom Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered Mathlib.CategoryTheory.Elements
+Geo.Cx.Basic	Mathlib.Algebra.Category.Grp.Preadditive Mathlib.GroupTheory.QuotientGroup.Basic
+Geo.Topos.CxSh	Geo.Cx.Basic Geo.Topos.Geom
+Geo.Cx.Actions	Geo.Cx.Basic Mathlib.Algebra.Module.RingHom Mathlib.Algebra.Module.Equiv.Basic
+Geo.Topos.AssocCx	Geo.Topos.Assoc Geo.Topos.CxSh Geo.Cx.Actions
+Geo.Topos.Linear	Geo.Topos.AssocCx Mathlib.Algebra.Module.Pi
+Geo.Topos.Push	Geo.Topos.Linear
+Geo.Topos.PushCx	Geo.Topos.Push
+Geo.Cx.Pairing	Geo.Cx.Actions Mathlib.Algebra.Ring.NegOnePow Mathlib.LinearAlgebra.BilinearMap
+Geo.Cx.Ops	Geo.Cx.Pairing Mathlib.Algebra.Module.Prod Mathlib.Algebra.Module.Pi
+Geo.Cx.Shift	Geo.Cx.Pairing
+Geo.Cx.Exact	Geo.Cx.Shift Mathlib.Algebra.FiveLemma
+Geo.Cx.Fiber	Geo.Cx.Ops Geo.Cx.Exact Mathlib.Tactic.Abel
+Geo.Cx.Tower	Geo.Cx.Fiber Mathlib.Tactic.Abel
+Geo.Topos.Tower	Geo.Topos.PushCx Geo.Cx.Tower
+Geo.Topos.TowerMap	Geo.Topos.Tower
+Geo.Cx.SemiBase	Mathlib.AlgebraicTopology.SimplexCategory.SemiSimplexCategory Geo.Cx.Pairing Mathlib.Algebra.BigOperators.Fin Mathlib.Tactic.Abel
+Geo.Cx.TowerExact	Geo.Cx.Tower
+Geo.Cx.Semi	Geo.Cx.SemiBase Geo.Cx.TowerExact
+Geo.Topos.Semi	Geo.Topos.TowerMap Geo.Cx.Semi
+Deep.Comonad.Basic	Geo.Topos.Defs
+Deep.Comonad.Algebra	Deep.Comonad.Basic Mathlib.Algebra.Module.Basic
+Deep.Comonad.Geom	Deep.Comonad.Algebra Geo.Topos.Geom
+Geo.Topos.GIter	Deep.Comonad.Geom
+Geo.Topos.Step	Geo.Topos.GIter Geo.Topos.PushCx Geo.Cx.Ops
+Geo.Topos.Godement	Geo.Topos.Semi Geo.Topos.Step
+Geo.Topos.Diagram	Geo.Topos.CxSh
+Geo.Topos.DiagramLinear	Geo.Topos.Diagram Geo.Topos.Linear
+Geo.Topos.Pull	Geo.Topos.DiagramLinear Geo.Topos.PushCx
+Geo.Topos.CxShConst	Geo.Topos.Godement Geo.Topos.Pull
+Geo.Betti.Simplex	Mathlib.Analysis.Convex.Combination Mathlib.Analysis.Convex.Contractible Mathlib.Analysis.Convex.PathConnected Mathlib.Topology.UnitInterval Mathlib.Topology.Algebra.Monoid.FunOnFinite Mathlib.Data.Fin.VecNotation
+Geo.Betti.Basic	Geo.Cx.Basic Geo.Betti.Simplex Mathlib.AlgebraicTopology.TopologicalSimplex Mathlib.AlgebraicTopology.SimplicialSet.Basic
+Geo.Betti.Test	Geo.Betti.Basic
+Geo.TopSite.Basic	Geo.Topos.Defs Mathlib.CategoryTheory.Category.Preorder Mathlib.Topology.Sets.Opens
+Geo.TopSite.Reg	Geo.TopSite.Basic Mathlib.Algebra.Group.Subgroup.Finite
+Geo.TopSite.Local	Geo.TopSite.Reg Geo.Topos.Geom Mathlib.Topology.LocallyConstant.Basic
+Geo.TopSite.Diagram	Geo.TopSite.Local Geo.Topos.Diagram Mathlib.Topology.Category.TopCat.Basic
+Geo.Betti.Germ	Geo.Betti.Test Geo.Topos.AssocCx Geo.TopSite.Diagram Geo.Cx.Ops
+Geo.Topos.DiagramRG	Geo.Topos.Godement Geo.Topos.DiagramLinear
+Geo.Betti.Zigzag	Geo.Betti.Germ Geo.Topos.DiagramRG
+MixedTate.Cell.Basic	Mathlib.Algebra.BigOperators.GroupWithZero.Action Mathlib.GroupTheory.FreeAbelianGroup Geo.Cx.Pairing
+MixedTate.Cell.Ops	MixedTate.Cell.Basic
+MixedTate.Cell.Map	MixedTate.Cell.Ops
+MixedTate.Cell.CohNat	MixedTate.Cell.Map
+Deep.Frob.Hcell	Geo.Topos.DiagramRG MixedTate.Cell.CohNat
+Geo.Topos.CellH	Deep.Frob.Hcell
+Geo.Betti.Frame	Geo.Cx.Basic Mathlib.Algebra.BigOperators.Finsupp.Basic
+Geo.Betti.Chain	Geo.Betti.Basic Geo.Betti.Frame
+Geo.Betti.Scalar	Geo.Betti.Chain MixedTate.Cell.Basic
+Lefschetz.HS	Geo.Betti.Scalar MixedTate.Cell.CohNat
+Geo.Betti.CellZig	Geo.Betti.Zigzag Geo.Topos.CellH Lefschetz.HS
+Geo.TopSite.Total	Geo.TopSite.Local Mathlib.Topology.IsLocalHomeomorph
+Geo.TopSite.Soft	Geo.TopSite.Total Mathlib.Topology.Compactness.Paracompact
+Geo.Betti.Flabby	Geo.Betti.Germ Geo.TopSite.Soft Mathlib.Topology.EMetricSpace.Paracompact Mathlib.Topology.Metrizable.Uniformity
+Geo.Betti.Subdivision	Geo.Betti.Test
+Geo.Simplicial.Shuffle	Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Pi Geo.Cx.Pairing Mathlib.AlgebraicTopology.SimplexCategory.Basic
+Geo.Betti.Prism	Geo.Betti.Test Geo.Simplicial.Shuffle Geo.Cx.Fiber Mathlib.Topology.Homotopy.Basic
+Geo.Betti.Point	Geo.Betti.Prism Geo.Betti.Scalar Geo.Betti.Spaces
+Geo.Betti.Local	Geo.Betti.Flabby Geo.Betti.Subdivision Geo.Betti.Point
+Deep.Lisse.Near	Geo.Topos.Geom Mathlib.Data.Fintype.EquivFin
+Geo.Topos.Fiber	Geo.Topos.Godement Geo.Cx.Fiber Deep.Lisse.Near
+Geo.TopSite.Acyclic	Geo.TopSite.Soft Geo.Topos.Fiber
+Geo.Betti.Admission	Geo.Betti.Local Geo.TopSite.Acyclic
+Geo.Topos.GodData	Geo.Topos.Godement
+Geo.Topos.ExactTool	Geo.Topos.PushCx Geo.Cx.Exact Geo.Cx.Ops
+Geo.Cx.QisoLE	Geo.Cx.TowerExact
+Geo.Topos.GodExact	Geo.Topos.Godement Geo.Topos.ExactTool Geo.Cx.QisoLE
+Geo.Topos.GodAug	Geo.Topos.GodData Geo.Topos.GodExact Geo.Topos.Fiber
+Geo.Topos.Rpush	Geo.Topos.Godement
+Geo.Topos.RpushExact	Geo.Topos.Rpush Geo.Topos.GodExact
+Geo.TopSite.Compute	Geo.TopSite.Acyclic Geo.Topos.GodAug Geo.Topos.RpushExact
+Geo.Cx.Cart	Geo.Cx.Fiber Mathlib.Tactic.Abel
+Geo.Betti.Comparison	Geo.Betti.Zigzag Geo.Betti.Admission Geo.TopSite.Compute Geo.Cx.Cart
+MixedTate.Cell.Peel	MixedTate.Cell.Map
+MixedTate.Cell.CohOps	MixedTate.Cell.CohNat Geo.Cx.Fiber
+MixedTate.Cell.PeelCoh	MixedTate.Cell.Peel MixedTate.Cell.CohOps
+MixedTate.Cell.Vanish	MixedTate.Cell.PeelCoh Mathlib.RingTheory.Noetherian.Basic
+Geo.Cx.Cone	Geo.Cx.Fiber Mathlib.Tactic.Abel
+Geo.Cx.HomScalar	Geo.Cx.Actions Mathlib.CategoryTheory.Preadditive.FunctorCategory Mathlib.Algebra.Module.Rat Mathlib.Algebra.BigOperators.Group.Finset.Lemmas Mathlib.Algebra.Module.Hom
+Geo.Cx.ConeF	Geo.Cx.Cone Geo.Cx.HomScalar
+MumfordTate.Refine.Free	Mathlib.Algebra.FreeAbelianGroup.Finsupp
+MixedTate.Cell.Full	MixedTate.Cell.Map MumfordTate.Refine.Free
+MixedTate.Cell.Devissage	MixedTate.Cell.Vanish Geo.Cx.Cart Geo.Cx.ConeF MixedTate.Cell.Full
+Geo.Betti.ZigOps	Geo.Betti.CellZig Geo.Betti.Comparison MixedTate.Cell.Devissage
+Geo.Proj.Defs	Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper Mathlib.AlgebraicGeometry.Morphisms.Immersion Mathlib.RingTheory.MvPolynomial.Homogeneous
+Deep.ProjectiveLine.Induction	Mathlib.AlgebraicGeometry.AffineSpace Mathlib.AlgebraicGeometry.Morphisms.Etale Geo.Point.SFT Geo.Proj.Defs
+Geo.Betti.Excision	Geo.Cx.Cart Geo.Betti.Basic Geo.An.Arrow Deep.ProjectiveLine.Induction
+Geo.Topos.BaseChange	Geo.Topos.Rpush Geo.Topos.Pull
+Geo.Topos.SiteTower	Geo.Topos.CxSh
+Geo.Cx.FilteredColimit	Geo.Cx.Basic Mathlib.Order.DirectedInverseSystem
+Geo.Topos.Continuity	Geo.Topos.SiteTower Geo.Topos.Godement Geo.Cx.FilteredColimit
+Geo.Topos.ToStalk	Geo.Topos.BaseChange Geo.Topos.Continuity
+Geo.ModSh.IsPush	Geo.Topos.Push
+Geo.ModSh.IsPushTop	Geo.ModSh.IsPush Geo.TopSite.Basic
+Geo.TopSite.Proper	Geo.TopSite.Acyclic Geo.ModSh.IsPushTop Geo.Topos.BaseChange Mathlib.Topology.Maps.Proper.Basic Mathlib.Topology.SeparatedMap
+Geo.ModSh.Defs	Geo.Topos.Defs Mathlib.Algebra.Module.Pi Mathlib.Algebra.Module.LinearMap.End Mathlib.Algebra.Group.Subgroup.Defs
+Geo.ModSh.Sections	Geo.ModSh.Defs Geo.Topos.Basic Mathlib.Algebra.Module.Submodule.Equiv
+Geo.ModSh.Map	Geo.ModSh.Sections Geo.Topos.Geom
+Deep.Et.Gen	Geo.Topos.Diagram Geo.ModSh.Map Geo.TopSite.Basic
+Geo.Topos.PushFiber	Geo.Topos.Rpush Deep.Et.Gen
+Lefschetz.TopCart	Mathlib.Topology.Maps.Proper.Basic Mathlib.Topology.IsLocalHomeomorph Mathlib.Topology.Category.TopCat.Basic Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+Geo.TopSite.BaseChange	Geo.Cx.Cart Geo.Topos.ToStalk Geo.TopSite.Proper Geo.Topos.GodAug Geo.Topos.PushFiber Lefschetz.TopCart
+Geo.Topos.FiberSeq	Geo.Topos.Fiber Geo.Cx.Cart
+Geo.Topos.Cart	Geo.Topos.FiberSeq Geo.Topos.GodExact
+Geo.Topos.RpushCart	Geo.Topos.Cart Geo.Topos.RpushExact
+Geo.Topos.GodExcision	Geo.Topos.GodData Geo.Cx.Cart
+Geo.Topos.ProductShape	Geo.Topos.GodExcision
+Geo.TopSite.ProperExcision	Geo.TopSite.BaseChange Geo.TopSite.Compute Geo.Topos.RpushCart Geo.Topos.ProductShape
+Geo.TopSite.LocalSlice	Geo.TopSite.Basic Geo.Topos.Pull Geo.Topos.GodData Geo.Topos.SiteTower Mathlib.Topology.IsLocalHomeomorph
+Geo.Topos.OverSite	Geo.Topos.Defs Mathlib.CategoryTheory.MorphismProperty.Limits
+Geo.Topos.OverPoint	Geo.Topos.OverSite
+Deep.Et.Site	Geo.Topos.OverPoint Geo.Point.Basic Mathlib.AlgebraicGeometry.Sites.EtalePoint Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+Geo.Topos.OverMap	Geo.Topos.OverPoint Geo.Topos.Geom Mathlib.CategoryTheory.MorphismProperty.Comma
+Deep.Artin.Arch	Deep.Et.Site Geo.Topos.OverMap Geo.An.Basic Geo.TopSite.Total Mathlib.Analysis.Complex.Polynomial.Basic
+Deep.Et.Map	Geo.Topos.Diagram Geo.Topos.OverMap Deep.Et.Site
+Deep.Et.Cohom	Deep.Et.Map Geo.Topos.Godement Geo.Point.SFT MixedTate.Cell.CohNat
+Lefschetz.Space	Mathlib.Topology.Category.TopCat.Basic
+Lefschetz.An	Lefschetz.Space Geo.An.Basic Geo.Point.SFT
+Lefschetz.HB	Lefschetz.An Geo.Betti.Scalar
+Deep.Artin.EB	Deep.Artin.Arch Deep.Et.Cohom Geo.Betti.CellZig Lefschetz.HB
+Deep.ATower	Mathlib.NumberTheory.Padics.RingHoms Mathlib.Algebra.Module.ZMod
+Deep.ATower.Finite	Deep.ATower Mathlib.RingTheory.Flat.Basic Mathlib.LinearAlgebra.TensorProduct.Pi Mathlib.LinearAlgebra.FreeModule.PID Mathlib.Order.KonigLemma Mathlib.RingTheory.AdicCompletion.Functoriality
+Deep.ATower.Rat	Deep.ATower.Finite Mathlib.RingTheory.Flat.Localization
+Deep.ATower.Base	Deep.ATower.Rat
+Deep.Et.Adic	Deep.Et.Cohom Deep.ATower.Base
+Lefschetz.HBFinite	Lefschetz.HB Lefschetz.HS Mathlib.RingTheory.Flat.Basic Mathlib.RingTheory.IsTensorProduct
+Deep.Artin.BET	Deep.Artin.EB Deep.Et.Adic Lefschetz.HBFinite Mathlib.RingTheory.Flat.TorsionFree
+Geo.Analytic.Plots	Mathlib.Analysis.Calculus.ContDiff.Operations Mathlib.Analysis.Complex.Basic
+Geo.An.Plots	Geo.An.Basic Geo.Analytic.Plots
+Geo.Analytic.Models	Geo.Analytic.Plots Mathlib.Analysis.Normed.Module.FiniteDimension
+Geo.Analytic.Chart	Geo.Analytic.Models Mathlib.Topology.OpenPartialHomeomorph.Constructions
+Geo.Scheme.Stalk	Mathlib.AlgebraicGeometry.Scheme
+Geo.Point.Local	Mathlib.AlgebraicGeometry.Stalk Geo.Point.Basic Geo.Scheme.Stalk
+Geo.An.Eval	Mathlib.AlgebraicGeometry.Morphisms.Immersion Geo.An.Plots Geo.Analytic.Chart Geo.Point.Local
+Geo.An.Polynomial	Geo.An.Plots Geo.Analytic.Models Mathlib.Algebra.MvPolynomial.Eval
+Geo.An.Proper	Geo.An.Eval Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed Geo.An.Polynomial
+Geo.An.Separated	Geo.An.Eval Mathlib.Topology.SeparatedMap Mathlib.AlgebraicGeometry.Morphisms.Separated
+Geo.An.Immersion	Geo.Analytic.Chart Mathlib.Topology.IsLocalHomeomorph
+Geo.Smooth.RingDefs	Mathlib.RingTheory.RingHom.Smooth Mathlib.RingTheory.Etale.Basic
+Geo.Smooth.Defs	Mathlib.AlgebraicGeometry.Morphisms.Etale Geo.Scheme.Stalk Geo.Smooth.RingDefs
+Geo.Smooth.RingBasic	Geo.Smooth.RingDefs Mathlib.RingTheory.RingHom.Unramified
+Geo.Smooth.Basic	Geo.Smooth.Defs Geo.Smooth.RingBasic
+Deep.Et.Hensel	Mathlib.RingTheory.Henselian Mathlib.RingTheory.Smooth.StandardSmoothCotangent Mathlib.FieldTheory.IsSepClosed Mathlib.RingTheory.Unramified.LocalStructure
+Geo.An.SmoothLift	Geo.Smooth.Basic Geo.Point.Local Mathlib.RingTheory.Henselian Deep.Et.Hensel
+Geo.An.HolRing	Mathlib.Analysis.Analytic.Constructions Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LocalRing.Basic
+Geo.An.Henselian	Geo.An.HolRing Mathlib.RingTheory.Henselian Mathlib.Analysis.Calculus.ImplicitContDiff Mathlib.Analysis.Calculus.Deriv.Polynomial
+Geo.An.HolFamily	Geo.An.HolRing Mathlib.RingTheory.Ideal.Quotient.Operations
+Geo.An.HolOs	Geo.An.HolFamily Geo.Analytic.Models
+Geo.An.Etale	Geo.An.Separated Geo.An.Immersion Geo.Smooth.Basic Geo.An.SmoothLift Geo.An.Henselian Geo.An.HolOs Geo.An.Polynomial
+Geo.Point.Cart	Geo.Point.SFT
+Geo.Point.Yoneda	Geo.Point.Local Geo.Point.Cart
+Geo.An.SFT	Geo.Point.Yoneda Geo.An.Basic Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion Geo.An.Eval
+Deep.Artin.BettiProof	Geo.Betti.AnRegular Geo.Topos.CxShConst Geo.Betti.ZigOps Geo.Betti.Excision Geo.TopSite.ProperExcision Geo.TopSite.LocalSlice Deep.Artin.BET Geo.An.Proper Geo.An.Etale Geo.An.SFT
+Geo.SA.Defs	Mathlib.Topology.Instances.Real.Lemmas
+Geo.SA.ComplexDefs	Geo.SA.Defs Mathlib.Basic.Complex.Basic
+Eff.Core	Mathlib.Computability.PartrecCode
+Eff.Data	Eff.Core
+Eff.AlgDefs	Eff.Data Mathlib.Algebra.Polynomial.Basic Mathlib.Algebra.MvPolynomial.Basic
+Eff.MoreData	Eff.Data
+Geo.SA.EffDefs	Geo.SA.ComplexDefs Eff.AlgDefs Eff.MoreData Mathlib.Algebra.MvPolynomial.Eval
+Eff.Program	Eff.Core
+Eff.Steps	Eff.Program Lean.Elab.Tactic.Basic Lean.Elab.Tactic.ElabTerm Lean.Elab.Tactic.Change Lean.Meta.ExprDefEq
+Eff.Rules	Eff.Steps Lean.Meta.DiscrTree.Basic Lean.Meta.SynthInstance
+Eff.Attr	Eff.Rules Lean.ScopedEnvExtension
+Eff.Tactic	Eff.Attr Eff.Data
+Eff.Basic	Eff.Tactic Eff.MoreData Lean.Meta.Tactic.Subst
+Eff.DataOps	Eff.Basic Lean.Meta.Tactic.Delta
+Eff.ListOps	Eff.DataOps
+Eff.Search	Eff.ListOps
+Eff.Finite	Mathlib.SetTheory.Cardinal.Finite Eff.Search
+Eff.ModuleDefs	Eff.AlgDefs Mathlib.LinearAlgebra.Basis.Defs
+Eff.QuotDefs	Eff.AlgDefs Mathlib.RingTheory.Ideal.Quotient.Basic Mathlib.RingTheory.Localization.Basic
+Eff.RingHom	Eff.QuotDefs Eff.Tactic
+Eff.AlgOps	Eff.Finite Eff.ModuleDefs Eff.RingHom Mathlib.Algebra.Algebra.Pi
+Eff.MoreTools	Eff.Search
+Eff.VectorMap	Eff.AlgOps Eff.MoreTools Mathlib.LinearAlgebra.Pi Mathlib.LinearAlgebra.Prod
+Eff.VectorSparse	Eff.VectorMap Mathlib.LinearAlgebra.Finsupp.LinearCombination
+Eff.Arithmetic	Mathlib.Data.Rat.Cast.Lemmas Eff.AlgOps Mathlib.Data.Rat.Floor Mathlib.Algebra.Algebra.Rat
+Eff.Multisets	Eff.Arithmetic Eff.MoreTools Mathlib.Data.List.Permutation Mathlib.Data.Multiset.Bind Mathlib.Data.Multiset.Fold Mathlib.Data.Multiset.Sort
+Eff.Finsets	Eff.Multisets Mathlib.Data.Finset.Sort Mathlib.Data.Fintype.Pi Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+Eff.Bounds	Eff.Finsets Mathlib.Algebra.Order.Ring.WithTop Mathlib.Data.Int.Interval Mathlib.Order.Interval.Finset.Fin
+Eff.Finsupp	Eff.VectorSparse Eff.Bounds Mathlib.Data.Finsupp.Weight Mathlib.Data.Finsupp.Option
+Eff.MonoidAlgebra	Eff.Finsupp
+Eff.RingEquiv	Eff.RingHom Mathlib.Algebra.Category.Ring.Basic
+Eff.AlgHom	Eff.VectorMap Eff.RingEquiv
+Eff.Polynomial	Mathlib.Algebra.Polynomial.Inductions Mathlib.Algebra.Polynomial.AlgebraMap Eff.MonoidAlgebra Eff.AlgHom Mathlib.Algebra.Polynomial.Derivative Mathlib.Algebra.Polynomial.CoeffList Mathlib.Algebra.Polynomial.OfFn
+Shared.MvPolynomial.Coefficient	Mathlib.Algebra.MvPolynomial.CommRing Mathlib.Algebra.MvPolynomial.Eval
+Eff.MvPolynomial	Eff.Polynomial Shared.MvPolynomial.Coefficient Mathlib.Algebra.MvPolynomial.Monad Mathlib.Algebra.MvPolynomial.Variables Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.Algebra.MvPolynomial.Equiv Mathlib.Algebra.MvPolynomial.Division
+Geo.SA.QE	Geo.SA.Defs Mathlib.Algebra.MvPolynomial.Eval
+Geo.SA.Calculus	Geo.SA.Defs
+Geo.SA.Tactic	Geo.SA.Calculus
+Geo.SA.Basic	Geo.SA.Tactic
+Geo.SA.Arithmetic	Geo.SA.Basic Geo.SA.ComplexDefs Mathlib.Analysis.Complex.Basic
+Geo.SA.Quantifier	Shared.MvPolynomial.Coefficient Geo.SA.Arithmetic Geo.SA.QE Mathlib.Algebra.MvPolynomial.Rename Mathlib.Algebra.Polynomial.AlgebraMap
+Eff.Nonuniform	Eff.Finite
+Eff.DNF	Geo.SA.EffDefs Eff.MvPolynomial Geo.SA.QE Geo.SA.Quantifier Eff.Nonuniform
+Eff.QETools	Eff.Polynomial Mathlib.Analysis.Calculus.Deriv.Polynomial Mathlib.Topology.Algebra.Polynomial Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.Calculus.LocalExtr.Basic
+Eff.Determinism	Eff.Tactic
+Eff.QE	Eff.DNF Eff.QETools Eff.Determinism
+Geo.Analytic.Ext	Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.LinearAlgebra.ExteriorAlgebra.Basis Mathlib.LinearAlgebra.Complex.FiniteDimensional
+Geo.Analytic.ExtGrading	Geo.Analytic.Ext Mathlib.LinearAlgebra.Eigenspace.Basic
+Geo.Analytic.ExtBasis	Geo.Analytic.ExtGrading
+Geo.Analytic.ExtEval	Geo.Analytic.ExtBasis Mathlib.Data.Fin.Tuple.Sort Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+Geo.Analytic.ExtBar	Geo.Analytic.ExtEval
+Geo.Analytic.ExtD	Geo.Analytic.ExtBar Mathlib.Analysis.Calculus.DifferentialForm.Basic
+Geo.Analytic.Form	Geo.Analytic.Models Geo.Analytic.ExtD
+Geo.Analytic.FormLocal	Geo.Analytic.Form
+Geo.Analytic.FormD	Geo.Analytic.FormLocal
+Geo.Analytic.FormChart	Geo.Analytic.FormD Geo.Analytic.Chart
+Geo.Analytic.FormFun	Geo.Analytic.FormChart
+Deep.CDGA.Basic	Mathlib.Algebra.Algebra.Basic Mathlib.Algebra.Ring.Int.Parity
+Deep.CDGA.Cx	Deep.CDGA.Basic Geo.Cx.Ops
+Geo.Analytic.FormCx	Geo.Analytic.FormFun Deep.CDGA.Cx
+Deep.Comonad.Finite	Deep.Comonad.Geom Mathlib.Data.Set.Finite.Basic
+Deep.CDGASh.Defs	Deep.CDGA.Basic Deep.Comonad.Finite Geo.ModSh.Map
+Deep.CDGASh.Diagram	Deep.CDGASh.Defs Geo.Topos.Diagram
+Deep.CDGASh.Cx	Deep.CDGASh.Diagram Deep.CDGA.Cx Geo.Topos.DiagramLinear
+Deep.CDGASh.Assoc	Deep.CDGASh.Defs Geo.Topos.Assoc
+Geo.Analytic.FormSh	Geo.Analytic.FormCx Deep.CDGASh.Cx Geo.TopSite.Local Deep.CDGASh.Assoc
+Geo.Analytic.PlotCat	Geo.Analytic.Plots Mathlib.Topology.Category.TopCat.Basic
+Geo.Analytic.FormDiagram	Geo.Analytic.FormSh Geo.Analytic.PlotCat Geo.TopSite.Diagram
+Geo.Log.Prelog	Mathlib.Algebra.Ring.Hom.Defs Mathlib.Algebra.Group.Submonoid.Basic Mathlib.Algebra.Group.PUnit Mathlib.Algebra.Group.Units.Hom
+Geo.Log.Diff	Geo.Log.Prelog Mathlib.Algebra.Module.LinearMap.End Mathlib.Algebra.Module.BigOperators Mathlib.Data.Fintype.Basic Mathlib.LinearAlgebra.Quotient.Basic Mathlib.LinearAlgebra.Finsupp.LSum
+Deep.CDGA.Exterior	Deep.CDGA.Basic Mathlib.LinearAlgebra.ExteriorAlgebra.Grading Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
+Deep.CDGA.Eps	Deep.CDGA.Basic Mathlib.Algebra.TrivSqZeroExt.Basic Mathlib.Algebra.Ring.TransferInstance
+Geo.Log.Forms	Geo.Log.Diff Deep.CDGA.Exterior Deep.CDGA.Eps
+Geo.Log.PrelogSh	Geo.Log.Prelog Geo.ModSh.Map
+Geo.Log.DiffSh	Geo.Log.Diff Geo.Log.PrelogSh Deep.Comonad.Finite
+Deep.CDGASh.Coalgebra	Deep.CDGASh.Defs
+Geo.Log.FormsSh	Geo.Log.Forms Geo.Log.DiffSh Deep.CDGASh.Defs Deep.CDGASh.Coalgebra
+Deep.TraySh.PLDiagram	Geo.Log.PrelogSh Geo.Topos.Diagram
+Geo.Log.Diagram	Geo.Log.FormsSh Deep.TraySh.PLDiagram Deep.CDGASh.Cx
+Geo.ModSh.Top	Geo.ModSh.Sections Geo.TopSite.Local Mathlib.Algebra.Ring.Subring.Basic
+Geo.An.HolSheaf	Geo.An.HolOs Geo.ModSh.Top Geo.ModSh.Map
+Geo.Log.Hol	Geo.Log.Diff Geo.An.HolRing Mathlib.Analysis.Calculus.FDeriv.Basic Mathlib.Analysis.Calculus.FDeriv.Symmetric
+Geo.Log.HolSh	Geo.An.HolSheaf Geo.Log.Hol Geo.Log.DiffSh
+Geo.Log.HolDiagram	Geo.Log.Diagram Geo.Log.HolSh Geo.Analytic.PlotCat Geo.TopSite.Diagram
+Deep.CDGA.Ideal	Deep.CDGA.Basic Mathlib.RingTheory.Ideal.Quotient.Defs Mathlib.RingTheory.Ideal.Quotient.Operations
+Deep.Tray.Basic	Deep.CDGA.Ideal Geo.Log.Prelog Mathlib.RingTheory.DividedPowers.DPMorphism Mathlib.RingTheory.Nilpotent.Basic Mathlib.Data.ENat.Basic
+Geo.Log.UnitDlog	Geo.Log.FormsSh Deep.Tray.Basic Deep.CDGASh.Coalgebra
+Geo.Analytic.Bump	Mathlib.Topology.PartitionOfUnity Geo.Analytic.Chart Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+Geo.Analytic.FormSoft	Geo.Analytic.FormSh Geo.Analytic.Bump Geo.TopSite.Acyclic
+Geo.Analytic.FormOfHol	Geo.Analytic.FormDiagram Geo.Log.HolDiagram Geo.Log.UnitDlog Geo.Analytic.FormSoft
+Geo.Analytic.FormFunctor	Geo.Analytic.FormChart Geo.Analytic.FormCx Geo.Analytic.PlotCat
+Geo.Analytic.FormGlobal	Geo.Analytic.FormFunctor Geo.Analytic.FormDiagram Geo.TopSite.Acyclic Geo.Topos.DiagramRG Geo.Cx.Shift
+Geo.Analytic.FormDerived	Geo.Analytic.FormGlobal Geo.Betti.Zigzag
+Geo.Log.Space	Geo.Log.Diagram Geo.Topos.DiagramRG
+Geo.Log.HolSpace	Geo.Log.HolDiagram Geo.Log.Space
+Geo.Analytic.HolToSmooth	Geo.Analytic.FormOfHol Geo.Analytic.FormDerived Geo.Log.HolSpace
+Geo.Analytic.Wirtinger	Mathlib.Analysis.Complex.Basic Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+Geo.Analytic.CovBasis	Geo.Analytic.ExtBar Geo.Analytic.Wirtinger
+Geo.Analytic.ExtTwist	Geo.Analytic.CovBasis
+Geo.Analytic.ExtType	Geo.Analytic.ExtTwist
+Geo.Analytic.FormTwist	Geo.Analytic.FormChart Geo.Analytic.ExtType
+Geo.Analytic.ExtDolbeault	Geo.Analytic.ExtType Geo.Analytic.ExtD
+Geo.Analytic.FormDolbeault	Geo.Analytic.FormFun Geo.Analytic.FormTwist Geo.Analytic.ExtDolbeault
+Geo.Analytic.FormFil	Geo.Analytic.FormDolbeault
+Geo.Cx.Subcomplex	Geo.Cx.Fiber Mathlib.LinearAlgebra.Quotient.Basic
+Geo.Topos.AbArrow	Deep.Comonad.Finite Mathlib.Algebra.Exact.Basic Geo.Topos.CxSh Deep.Comonad.Geom
+Geo.Topos.Quotient	Geo.Topos.Basic
+Geo.Topos.AbQuot	Geo.Topos.AbArrow Geo.Topos.Quotient
+Geo.Topos.Subcomplex	Geo.Cx.Subcomplex Geo.Topos.AbQuot Geo.Topos.Godement
+Geo.Analytic.FormShFil	Geo.Analytic.FormDiagram Geo.Analytic.FormFil Geo.Topos.Subcomplex
+Geo.Analytic.Integral	Mathlib.Analysis.Calculus.ParametricIntervalIntegral Mathlib.Analysis.Calculus.ContDiff.Comp
+Geo.Analytic.ExtHomotopy	Geo.Analytic.ExtD Geo.Analytic.Integral Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+Geo.Analytic.FormHomotopy	Geo.Analytic.FormD Geo.Analytic.ExtHomotopy
+Geo.Analytic.FormPoincare	Geo.Analytic.FormHomotopy Geo.Analytic.FormFun
+Geo.Analytic.FormResolution	Geo.Analytic.FormSh Geo.Analytic.FormPoincare
+Geo.Analytic.FormComparison	Geo.Analytic.FormDerived Geo.Analytic.FormResolution Geo.Analytic.FormSoft Mathlib.Topology.EMetricSpace.Paracompact Geo.TopSite.Compute
+Geo.Cx.Trunc	Geo.Cx.Subcomplex Geo.Cx.Cart
+Geo.Topos.AbSingle	Geo.Topos.Godement Geo.Topos.AbArrow Geo.Topos.Linear Geo.Cx.Ops
+Geo.Topos.AbStep	Geo.Topos.AbSingle
+Geo.Topos.Cohomology	Geo.Topos.AbQuot Geo.Topos.AbStep
+Geo.Topos.Trunc	Geo.Cx.Trunc Geo.Topos.Subcomplex Geo.Topos.Cohomology Geo.Topos.RpushExact
+Geo.Analytic.FilComparison	Geo.Analytic.HolToSmooth Geo.Analytic.FormShFil Geo.Analytic.FormComparison Geo.Topos.Trunc Geo.TopSite.Compute
+Geo.Analytic.FilteredComparison	Geo.Analytic.FilComparison
+Geo.Analytic.SCV	Mathlib.Analysis.Calculus.LineDeriv.Basic Mathlib.Analysis.Calculus.FDeriv.Analytic Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Analysis.Complex.Basic Mathlib.Topology.ContinuousMap.Compact Mathlib.Analysis.Complex.CauchyIntegral
+Geo.Analytic.FormCR	Geo.Analytic.FormDolbeault Geo.Analytic.SCV
+Deep.CDGA.Graded	Deep.CDGA.Ideal Mathlib.RingTheory.GradedAlgebra.Basic
+Geo.Analytic.FormStalkGrading	Geo.Analytic.FormSh Deep.CDGA.Graded
+Geo.Analytic.HolChart	Geo.Analytic.FormOfHol Geo.Analytic.FormCR Geo.Analytic.FormStalkGrading
+Geo.Analytic.WirtingerPrimitive	Geo.Analytic.Wirtinger Geo.Analytic.Integral Mathlib.MeasureTheory.Integral.CircleIntegral Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+Geo.Analytic.ExtCartan	Geo.Analytic.ExtDolbeault Geo.Analytic.WirtingerPrimitive
+Geo.Analytic.DbarPDE	Geo.Analytic.ExtCartan Geo.Analytic.FormDolbeault Geo.Analytic.Bump
+Geo.Analytic.DbarLocal	Geo.Analytic.DbarPDE Geo.Analytic.FormFil
+Geo.Analytic.Dolbeault	Geo.Analytic.FilteredComparison Geo.Analytic.HolChart Geo.Analytic.DbarLocal
+Geo.Kahler.Punctured	Geo.Analytic.FormCx Geo.Analytic.Chart Mathlib.Data.Finset.Sort
+Geo.Analytic.FormAverage	Geo.Analytic.FormCx Geo.Analytic.FormHomotopy Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+Geo.Analytic.PuncturedBasis	Geo.Analytic.FormAverage Geo.Kahler.Punctured
+Geo.Analytic.PuncturedProof	Geo.Kahler.Punctured Geo.Analytic.PuncturedBasis Mathlib.Analysis.SpecialFunctions.Complex.Circle Mathlib.Analysis.SpecialFunctions.Complex.Analytic Mathlib.Analysis.InnerProductSpace.Calculus
+Geo.Topos.GodColumns	Geo.Topos.AbStep
+Geo.Topos.SingleColumns	Geo.Topos.GodColumns
+Geo.Topos.AbCohom	Geo.Topos.SingleColumns
+Geo.Analytic.RungeExhaustion	Geo.Analytic.Chart Geo.An.HolSheaf Geo.Topos.AbCohom
+Geo.Analytic.Montel	Geo.Analytic.SCV Mathlib.Topology.UniformSpace.LocallyUniformConvergence Mathlib.Analysis.Complex.LocallyUniformLimit Mathlib.Analysis.Complex.Schwarz
+Geo.Analytic.RungeDbar	Geo.Analytic.RungeExhaustion Geo.Analytic.DbarLocal Geo.Analytic.FormCR Geo.Analytic.Montel
+Geo.QC.BaseChange	Mathlib.RingTheory.IsTensorProduct
+Geo.ModSh.Fallback	Geo.ModSh.Sections
+Geo.ModSh.TopMap	Geo.ModSh.Top Geo.ModSh.Map
+Geo.Scheme.Sheaf	Geo.ModSh.TopMap Geo.Scheme.Stalk
+Geo.QC.Scalar	Geo.QC.BaseChange Geo.ModSh.Fallback Geo.Scheme.Sheaf Geo.Point.Local Geo.Topos.Linear
+Geo.Topos.AbShift	Geo.Topos.AbCohom
+Geo.Topos.AbLES	Geo.Topos.AbShift Geo.Topos.GodExact
+Geo.ModSh.Sub	Geo.ModSh.Fallback Geo.Topos.Quotient Deep.Comonad.Finite Mathlib.LinearAlgebra.Quotient.Basic
+Geo.ModSh.Pi	Geo.ModSh.Map Geo.ModSh.Fallback Deep.Lisse.Near Mathlib.LinearAlgebra.Pi Mathlib.LinearAlgebra.Prod
+Geo.QC.Cohom	Geo.QC.Scalar Geo.Topos.AbLES Geo.ModSh.Sub Geo.ModSh.Pi
+Geo.Topos.SkySplit	Geo.Topos.AbStep Geo.Topos.GodAug Geo.Topos.RpushExact
+Geo.Topos.AbExactOn	Geo.Topos.AbCohom Geo.Topos.SkySplit
+Geo.ModSh.Restrict	Geo.ModSh.Map Mathlib.Algebra.Module.RingHom
+Geo.ModSh.Push	Geo.ModSh.IsPush Geo.ModSh.Restrict
+Geo.ModSh.PushTop	Geo.ModSh.Push Geo.ModSh.IsPushTop Geo.ModSh.TopMap
+Geo.Topos.SliceBasic	Geo.Topos.SiteTower Deep.Comonad.Geom
+Geo.Topos.Slice	Geo.Topos.SliceBasic Geo.Topos.GodData Geo.Topos.Pull Geo.Topos.RpushExact
+Geo.QC.DirectImage	Geo.QC.Cohom Geo.Topos.AbExactOn Geo.ModSh.PushTop Geo.TopSite.LocalSlice Geo.TopSite.Total Geo.Topos.Slice
+Geo.Analytic.RungeVanishing	Geo.Analytic.RungeDbar Geo.Analytic.FilComparison Geo.Analytic.Dolbeault Geo.QC.DirectImage Geo.Topos.AbLES
+Basic	Mathlib.Analysis.Complex.Polynomial.Basic Mathlib.FieldTheory.AlgebraicClosure
+Geo.SA.Points	Basic Geo.SA.Quantifier Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis Mathlib.Order.Filter.FilterProduct
+Geo.SA.Topology	Geo.Betti.Simplex Geo.SA.Points Geo.Betti.Test Geo.Betti.Spaces
+Geo.SA.Scheme	Geo.SA.Points Geo.Point.Local Geo.An.Basic Geo.Point.SFT Mathlib.Topology.Algebra.MvPolynomial Geo.An.Separated
+Geo.Betti.AnRegularProof	Geo.Betti.AnRegular Geo.SA.Topology Geo.SA.Scheme
+Geo.Log.Assoc	Geo.Log.Prelog Mathlib.GroupTheory.Congruence.Hom Mathlib.Algebra.Group.Prod
+Geo.Log.AssocSh	Geo.Log.PrelogSh Geo.Log.Assoc Deep.Comonad.Geom
+Geo.Log.LogSch	Geo.Log.AssocSh Geo.Scheme.Sheaf
+Geo.Log.Chart	Geo.Log.LogSch Geo.Point.Local
+Deep.TraySh.PLDiagramGeom	Deep.TraySh.PLDiagram Geo.Log.Chart
+Geo.Log.Family	Geo.Log.Diagram Deep.TraySh.PLDiagramGeom
+Geo.Log.DR	Geo.Log.Family Geo.Log.Space
+Geo.Point.CartNat	Geo.Point.Cart
+Deep.Frob.Units	Geo.Log.LogSch Geo.Point.CartNat
+Geo.Log.Naive	Geo.Log.DR Deep.Frob.Units Geo.QC.Scalar MixedTate.Cell.CohNat
+Geo.Ideal.Defs	Geo.Scheme.Stalk Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+Geo.Smooth.SNCDefs	Geo.Ideal.Defs Geo.Smooth.Defs
+Geo.Deligne.SnPair	Geo.Smooth.SNCDefs Geo.Proj.Defs Geo.Point.SFT
+Geo.Deligne.Site	Geo.Deligne.SnPair Geo.Topos.Basic Mathlib.RingTheory.Valuation.ValuationRing
+Geo.Deligne.ValBase	Geo.Deligne.Site Geo.Point.Yoneda Geo.Topos.Geom
+Geo.Deligne.Cart	Geo.Deligne.SnPair Geo.Point.Cart
+Geo.Ideal.Basic	Geo.Ideal.Defs Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+Geo.Ideal.FG	Geo.Ideal.Basic Mathlib.AlgebraicGeometry.Noetherian Mathlib.AlgebraicGeometry.Morphisms.Flat
+Geo.Smooth.Lift	Geo.Smooth.Basic Geo.Point.Local Mathlib.Algebra.TrivSqZeroExt.Ideal
+Geo.Smooth.Affine	Geo.Smooth.Lift Mathlib.AlgebraicGeometry.AffineSpace
+Geo.Ideal.Smooth	Geo.Ideal.FG Geo.Smooth.Affine
+Geo.Smooth.SNCBasic	Geo.Smooth.SNCDefs Geo.Ideal.Smooth
+Geo.Proj.BaseChange	Geo.Proj.Defs
+Geo.Deligne.BaseChange	Geo.Deligne.Cart Mathlib.AlgebraicGeometry.IdealSheaf.Functorial Geo.Smooth.SNCBasic Geo.Proj.BaseChange
+Geo.Deligne.ValSections	Geo.Deligne.Site Geo.Topos.Linear MixedTate.Cell.CohNat
+Geo.Deligne.ValArrow	Geo.Deligne.ValBase Geo.Deligne.BaseChange Geo.Deligne.ValSections
+Geo.Deligne.Extend	Geo.Deligne.ValArrow Geo.Topos.Godement
+Geo.Along.Basic	MixedTate.Cell.Map Geo.Point.Cart MumfordTate.Refine.Free
+Geo.Along.Diag	Geo.Along.Basic Geo.Point.CartNat
+Geo.Along.Ops	Geo.Along.Diag
+Geo.Along.Pull	MixedTate.Cell.CohOps Geo.Along.Ops
+Geo.Deligne.HD	Geo.Log.Naive Geo.Deligne.Extend Geo.Along.Pull
+Geo.Along.An	Lefschetz.An Geo.Point.Yoneda Geo.An.Eval
+Geo.An.PlotFunctor	Geo.Analytic.PlotCat Geo.An.Plots Geo.Along.An Geo.An.Eval
+Geo.An.Free	Geo.An.HolSheaf Mathlib.Algebra.Algebra.Shrink
+Geo.An.Sheaf	Geo.An.Eval Geo.An.Free Geo.Scheme.Sheaf
+Geo.Log.Comparison	Geo.Log.HolSpace Geo.Log.Naive Geo.An.PlotFunctor Geo.An.Sheaf
+Geo.Log.Constants	Geo.Log.Comparison Geo.Betti.Zigzag
+Geo.Deligne.Period	Geo.Deligne.HD Geo.Log.Constants Lefschetz.HB
+Geo.Deligne.Excise	Deep.ProjectiveLine.Induction Geo.Point.Yoneda Mathlib.AlgebraicGeometry.ValuativeCriterion
+Geo.Point.Limits	Geo.Point.Cart Mathlib.AlgebraicGeometry.Morphisms.Finite
+Geo.Deligne.MV	Geo.Deligne.Excise Geo.Cx.Cart Geo.Point.Limits
+Geo.Point.Sub	Geo.Point.SFT Mathlib.AlgebraicGeometry.Noetherian Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+Geo.Deligne.Detect	Deep.ProjectiveLine.Induction Geo.Point.Sub Mathlib.RingTheory.Valuation.ValuationRing
+Geo.Deligne.RH	Geo.Deligne.Detect Geo.Deligne.Excise
+Geo.Topos.AssocExact	Geo.Topos.Godement
+Geo.Deligne.ValDetect	Geo.Deligne.MV Geo.Deligne.RH Geo.Deligne.Extend Geo.Topos.AssocExact
+Geo.Deligne.ExtendMV	Geo.Deligne.Extend Geo.Deligne.MV Geo.Topos.GodExcision
+Geo.Cx.Sum	Geo.Cx.Fiber Mathlib.LinearAlgebra.DFinsupp
+Geo.Deligne.AssocSum	Geo.Topos.AssocCx Geo.Cx.Sum
+Geo.Cx.BCSum	Geo.Cx.Sum Geo.Cx.HomScalar Geo.QC.BaseChange Mathlib.LinearAlgebra.TensorProduct.Basis
+Geo.Cx.CartSum	Geo.Cx.Cart Geo.Cx.Sum
+Geo.Deligne.ExtendExact	Geo.Deligne.ValDetect Geo.Deligne.ExtendMV Geo.Deligne.AssocSum Geo.Cx.BCSum Geo.Cx.CartSum Geo.Topos.GodExact
+Geo.QC.BaseChangeExact	Geo.QC.BaseChange Mathlib.RingTheory.RingHom.Flat Mathlib.Algebra.FiveLemma Mathlib.LinearAlgebra.TensorProduct.Pi Mathlib.LinearAlgebra.TensorProduct.Prod
+LinearAlgebra.SpanMap	Geo.QC.BaseChangeExact Mathlib.LinearAlgebra.Dual.Lemmas
+Geo.QC.BaseChangeRank	Geo.QC.BaseChange Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+LinearAlgebra.BCCancel	LinearAlgebra.SpanMap Geo.QC.BaseChangeRank
+Geo.Deligne.Descent	Geo.Deligne.ExtendExact LinearAlgebra.BCCancel Geo.Topos.GodAug
+Geo.Betti.MV	Geo.Betti.Excision Geo.Betti.Scalar Geo.Deligne.MV Lefschetz.An
+Geo.Deligne.BettiDescent	Geo.Deligne.Period Geo.Deligne.Descent Geo.Betti.MV Geo.Betti.AnRegular Geo.Betti.Comparison
+Geo.Log.SnPair	Geo.Deligne.BaseChange Deep.Frob.Units
+Geo.Topos.SubcomplexDiagram	Geo.Topos.Pull Geo.Topos.Trunc
+Geo.Log.Subtheory	Geo.Log.Space Geo.Topos.SubcomplexDiagram
+Geo.Log.FormDegree	Geo.Log.Subtheory Geo.Topos.GodAug
+Geo.Log.Eval	Geo.Log.DR Geo.Log.FormDegree
+Geo.Log.Compact	Geo.Log.SnPair Geo.Log.Naive Geo.Log.Eval
+Geo.Deligne.AlgHodge	Geo.Log.Compact Geo.Deligne.HD Geo.Deligne.ExtendExact MixedTate.Cell.Vanish MixedTate.Cell.Devissage
+Geo.Deligne.Hodge	Geo.Deligne.Period Geo.Deligne.AlgHodge LinearAlgebra.SpanMap
+Geo.Cx.HBCExact	Geo.Cx.BCSum Geo.Cx.Fiber Geo.QC.BaseChangeExact
+Geo.Along.HBC	Geo.Along.Pull Geo.Cx.HBCExact MixedTate.Cell.Peel
+Geo.Deligne.Comparison	Geo.Deligne.Period Geo.Cx.BCSum LinearAlgebra.BCCancel Geo.Along.HBC MixedTate.Cell.Devissage
+Deep.Et.AdicOps	Deep.Et.Adic MixedTate.Cell.CohOps
+Deep.Et.Along	Deep.Et.AdicOps Geo.Along.Pull
+Geo.Betti.Relative	Geo.Betti.Scalar Geo.Cx.Fiber
+Geo.Betti.PullH	Geo.Betti.Relative
+Lefschetz.HSOps	Lefschetz.HS MixedTate.Cell.CohOps Geo.Betti.PullH
+Lefschetz.Along	Geo.Along.Pull Lefschetz.HSOps
+Geo.Betti.Wrapper	Geo.Betti.Point Geo.An.Arrow Lefschetz.HB Lefschetz.HSOps Geo.Point.Yoneda
+Geo.Along.Betti	Geo.Along.An Lefschetz.Along Geo.Betti.Wrapper
+Deep.Artin.EBOps	Deep.Artin.BET Deep.Et.Along Geo.Betti.ZigOps Geo.Along.Betti
+Geo.Deligne.PeriodOps	Geo.Deligne.Comparison Deep.Artin.EBOps LinearAlgebra.BCCancel
+Geo.Log.Analyzed	Geo.Log.Comparison
+Geo.Log.LogHol	Geo.Log.Analyzed Geo.Log.Compact
+Geo.QC.Defs	Geo.ModSh.Top Mathlib.LinearAlgebra.Finsupp.LinearCombination Mathlib.Algebra.Exact.Basic
+Geo.Log.CohSpec	Geo.Log.Naive Geo.QC.Defs Geo.Proj.Defs Geo.Cx.BCSum Geo.Cx.Trunc Mathlib.AlgebraicGeometry.Morphisms.Flat
+Geo.Cx.BackTower	Geo.Cx.Tower Mathlib.LinearAlgebra.DFinsupp Mathlib.Order.Filter.Cofinite Mathlib.Tactic.Abel
+Geo.Cx.RBC	Geo.Cx.BackTower Geo.QC.BaseChange Mathlib.Algebra.Category.ModuleCat.Basic Mathlib.RingTheory.Flat.Basic
+Geo.QC.HFinite	Geo.Cx.HBCExact Geo.Cx.Trunc Mathlib.RingTheory.Finiteness.Prod Mathlib.Data.Int.Interval
+Geo.Log.EvalSpec	Geo.Log.Eval Geo.Log.CohSpec Geo.Cx.RBC Geo.QC.HFinite
+Geo.Log.ComparisonSpec	Geo.Log.LogHol Geo.Log.EvalSpec
+Geo.Deligne.HodgeOps	Geo.Deligne.Hodge Geo.Deligne.PeriodOps Geo.Log.ComparisonSpec Geo.Along.HBC
+Geo.Point.Residue	Geo.Point.Local Mathlib.AlgebraicGeometry.ResidueField
+Geo.Proj.AppLE	Mathlib.AlgebraicGeometry.AffineScheme
+Geo.Proj.Chart	Geo.Proj.Defs Geo.Proj.AppLE Mathlib.AlgebraicGeometry.AffineSpace
+Geo.Proj.Line	Mathlib.Algebra.Group.Pi.Units Geo.ModSh.Top
+Geo.Proj.LinePull	Geo.Proj.Line Geo.ModSh.TopMap
+Geo.Proj.UnitOpen	Mathlib.Algebra.Group.Pi.Units Mathlib.AlgebraicGeometry.OpenImmersion Geo.Scheme.Stalk
+Geo.Proj.LineScheme	Mathlib.AlgebraicGeometry.Restrict Geo.Proj.LinePull Geo.Proj.UnitOpen Geo.Scheme.Sheaf
+Geo.Proj.Tautological	Geo.Proj.Chart Geo.Proj.LineScheme
+Geo.Proj.Segre	Geo.Proj.Tautological Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+Geo.Proj.Projective	Geo.Proj.BaseChange Mathlib.AlgebraicGeometry.AffineSpace Geo.Proj.Segre
+Geo.Log.Ordinary	Geo.Log.Diff Geo.Log.Assoc Mathlib.Algebra.Group.Prod
+Geo.Log.OmegaBC	Geo.Log.Ordinary Geo.QC.BaseChange
+Deep.Frob.Localized	Mathlib.RingTheory.TensorProduct.Maps Mathlib.RingTheory.Localization.Basic
+Deep.Frob.LocalizedStalk	Deep.Frob.Localized Geo.Scheme.Stalk Geo.Point.Local
+Deep.Frob.LogStalk	Geo.Log.LogSch
+Deep.Frob.LocOmega	Geo.Log.OmegaBC Geo.Log.Family Deep.Frob.LocalizedStalk Deep.Frob.LogStalk Mathlib.Algebra.TrivSqZeroExt.Basic
+Geo.Log.FormsBC	Geo.Log.OmegaBC Geo.Log.Forms Deep.CDGA.Graded Mathlib.RingTheory.TensorProduct.Basic
+Geo.Log.Open	Geo.Log.Naive Deep.Frob.LocOmega Geo.Log.FormsBC
+Geo.Deligne.Zariski	Geo.Deligne.Detect Geo.Point.Residue Geo.Deligne.MV Geo.Deligne.SnPair Geo.Log.Naive Geo.TopSite.LocalSlice Geo.Proj.Projective Geo.Point.Sub Geo.Topos.ProductShape Geo.Log.Open
+Geo.Resolution.Spec	Geo.Point.Basic Geo.Proj.Chart Geo.Smooth.SNCDefs Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+Geo.Deligne.Density	Geo.Deligne.Site Geo.Resolution.Spec Geo.Point.Cart Geo.Deligne.Excise
+Geo.Log.Weight	Geo.Log.Forms Deep.CDGA.Graded
+Geo.Deligne.WObj	Geo.Cx.Exact Mathlib.CategoryTheory.Preadditive.AdditiveFunctor Geo.Cx.Ops
+Geo.Deligne.WDiag	Geo.Deligne.WObj Geo.Cx.Actions Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts
+Geo.Cx.Subquot	Geo.Cx.Subcomplex
+Geo.Topos.Subquot	Geo.Topos.SubcomplexDiagram Geo.Cx.Subquot
+Geo.Deligne.FilteredRG	Geo.Deligne.WDiag Geo.Topos.Subquot Geo.Topos.DiagramRG Geo.Topos.GodExact
+Geo.Log.WeightSh	Geo.Log.Weight Geo.Log.Subtheory Geo.Deligne.FilteredRG
+Geo.Deligne.Joint	Mathlib.CategoryTheory.Preadditive.AdditiveFunctor Mathlib.Algebra.Category.Grp.Preadditive Mathlib.Tactic.Abel
+Geo.Kahler.Weight	Geo.Deligne.FilteredRG Geo.Deligne.Joint Geo.Topos.GodExact
+Geo.Kahler.LogPurity	Geo.Log.LogHol Geo.Log.WeightSh Geo.Analytic.FormOfHol Geo.Kahler.Weight Geo.Topos.Rpush
+Geo.An.Affine	Geo.An.Eval Geo.An.Polynomial Geo.Smooth.Affine
+Geo.Smooth.RingCriterion	Geo.Smooth.RingBasic Mathlib.RingTheory.LocalRing.Module Mathlib.RingTheory.RingHom.EssFiniteType
+Geo.Smooth.RingTangentDefs	Mathlib.RingTheory.Derivation.Basic
+Geo.Smooth.RingTangent	Geo.Smooth.RingTangentDefs Geo.Smooth.RingBasic Mathlib.Algebra.DualNumber Mathlib.RingTheory.RingHom.EssFiniteType Mathlib.LinearAlgebra.Dual.BaseChange Mathlib.Algebra.TrivSqZeroExt.Ideal
+Geo.Smooth.TangentDefs	Geo.Point.Local Geo.Smooth.RingTangentDefs
+Geo.Smooth.Tangent	Geo.Smooth.RingTangent Geo.Smooth.TangentDefs Geo.Smooth.Lift
+Geo.Smooth.Rdim	Geo.Smooth.Tangent
+Geo.Smooth.Criterion	Geo.Smooth.RingCriterion Geo.Smooth.Affine Geo.Smooth.Rdim
+Geo.An.Smooth	Geo.An.Etale Geo.An.Affine Geo.Smooth.Criterion
+Geo.Deligne.BuildComparison	Geo.Deligne.BettiDescent Geo.Deligne.HodgeOps Geo.Deligne.Zariski Geo.Deligne.Density Geo.Kahler.LogPurity Geo.Analytic.Dolbeault Geo.An.Smooth
+Geo.Blowup.Atlas	Mathlib.AlgebraicGeometry.Gluing
+Geo.Blowup.Basic	Geo.Ideal.FG Geo.Blowup.Atlas
+Geo.Blowup.Ring	Mathlib.RingTheory.Localization.Away.Basic
+Geo.Ideal.Sp	Geo.Point.Basic Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+Deep.ProjectiveLine.Global	Geo.Point.Local
+Geo.Blowup.Construction	Geo.Blowup.Basic Geo.Blowup.Ring Geo.Ideal.Sp Deep.ProjectiveLine.Global
+Geo.Deligne.Ratio	Geo.Deligne.Detect Geo.Blowup.Construction
+Geo.Ideal.Line	Geo.Ideal.FG Geo.Proj.LineScheme
+Geo.Ideal.Point	Geo.Ideal.Basic Geo.Ideal.Sp Geo.Point.Local
+Geo.Ideal.AffineSpace	Geo.Ideal.Point Geo.Ideal.Smooth
+Geo.Blowup.AffineSpace	Geo.Ideal.AffineSpace Geo.Blowup.Construction
+Geo.Blowup.Projection	Geo.Proj.Tautological Geo.Ideal.Line Geo.Blowup.AffineSpace
+Geo.Ideal.Colon	Geo.Ideal.FG Mathlib.RingTheory.Ideal.Colon
+Geo.Blowup.Proper	Geo.Blowup.Projection Geo.Ideal.Colon
+Shared.Smooth	Mathlib.RingTheory.RingHom.Smooth Mathlib.RingTheory.Smooth.Field Mathlib.RingTheory.KrullDimension.Zero Mathlib.RingTheory.LocalProperties.Reduced Mathlib.RingTheory.Spectrum.Prime.Jacobson Mathlib.RingTheory.Smooth.IntegralClosure
+Geo.Smooth.Reduced	Mathlib.AlgebraicGeometry.Morphisms.Smooth Shared.Smooth
+Geo.Deligne.GeometryAssembly	Geo.Deligne.Detect Geo.Deligne.Density Geo.Deligne.Ratio Geo.Blowup.Proper Geo.Smooth.Reduced Geo.Proj.Projective
+Geo.Deligne.Test	Geo.Along.Pull Geo.Deligne.Extend
+Geo.Deligne.Dec	Geo.Deligne.WDiag Geo.Cx.Subquot
+Geo.Topos.PushDiagram	Geo.Topos.Pull
+Geo.Topos.RpushDiagram	Geo.Topos.Rpush Geo.Topos.PushDiagram Geo.Topos.DiagramRG
+Geo.Topos.LerayDiagram	Geo.Topos.RpushDiagram Geo.Topos.SkySplit
+Geo.Deligne.LerayTest	Geo.Deligne.Test Geo.Deligne.Dec Geo.Deligne.FilteredRG Geo.Topos.LerayDiagram Geo.Topos.RpushExact
+Geo.Deligne.Weight	Geo.Deligne.LerayTest Geo.Betti.CellZig Lefschetz.HB
+Geo.Deligne.WeightOps	Geo.Deligne.Weight Deep.Artin.EBOps LinearAlgebra.SpanMap
+Geo.Deligne.HodgeComparison	Geo.Deligne.HodgeOps Geo.Deligne.Descent MixedTate.Cell.Devissage
+Groups.Hodge.OpposedDefs	Mathlib.Basic.Complex.Basic Mathlib.LinearAlgebra.Quotient.Basic
+Groups.Hodge.Internal	Mathlib.Algebra.DirectSum.Decomposition
+Groups.Hodge.Split	Groups.Hodge.OpposedDefs Groups.Hodge.Internal Mathlib.Data.Int.Interval
+Groups.Hodge.Strict	Groups.Hodge.Split
+Lefschetz.CoeffB	Geo.Along.Betti Lefschetz.HBFinite
+Geo.Deligne.Mixed	Geo.Deligne.WeightOps Geo.Deligne.HodgeComparison Groups.Hodge.Strict Lefschetz.CoeffB
+Geo.Deligne.Diagonal	Geo.Deligne.Dec
+Geo.Deligne.MixedTower	Geo.Cx.Exact Mathlib.Order.Filter.AtTopBot.Basic
+Geo.Deligne.Integration	Geo.Deligne.Diagonal Geo.Deligne.Joint Geo.Deligne.MixedTower
+Geo.Deligne.MixedOpposed	Geo.Deligne.MixedTower Groups.Hodge.OpposedDefs
+Geo.Deligne.MixedComplex	Geo.Deligne.Integration Geo.Deligne.MixedOpposed
+Geo.Deligne.MixedCoeffs	Geo.Kahler.Weight Geo.Deligne.MixedComplex
+Geo.Deligne.MixedLeray	Geo.Deligne.MixedCoeffs Geo.Deligne.LerayTest Geo.Topos.RpushExact
+Geo.Deligne.MixedLog	Geo.Kahler.LogPurity Geo.Deligne.MixedLeray Geo.Deligne.Weight Geo.Log.Constants Geo.Analytic.Dolbeault Geo.An.Smooth
+Geo.Deligne.Integrators	Geo.Deligne.Integration Geo.Deligne.ExtendExact MixedTate.Cell.Devissage
+Geo.Deligne.MixedAssembly	Geo.Deligne.Mixed Geo.Deligne.MixedLog Geo.Deligne.Integrators
+Geo.Betti.Times	Geo.Betti.Test Mathlib.Analysis.Calculus.ContDiff.Operations Mathlib.Analysis.Convex.Topology
+Geo.Betti.Smooth	Geo.Betti.Times Geo.Analytic.Chart
+Geo.Analytic.SimplexStokes	Geo.Betti.Smooth Geo.Analytic.FormFun Geo.Analytic.PlotCat Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus Mathlib.MeasureTheory.Integral.Prod
+Geo.Betti.Path	Geo.Betti.Point Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+Geo.Betti.RelPath	Geo.Betti.Path Geo.Betti.Relative
+Geo.Analytic.Integration	Geo.Analytic.SimplexStokes Geo.Betti.RelPath Mathlib.Topology.Metrizable.Urysohn Geo.Analytic.Bump
+Geo.TopSite.Partition	Geo.Topos.Continuity Geo.TopSite.Reg
+Geo.Topos.Pairing	Geo.Cx.Pairing Geo.Topos.PushCx
+Geo.Topos.AssocPairing	Geo.Topos.Pairing Geo.Topos.Tower
+Geo.Topos.PushPairing	Geo.Topos.AssocPairing
+Geo.Cx.TowerProduct	Geo.Cx.TowerExact Mathlib.Algebra.BigOperators.Fin Mathlib.Tactic.Abel Mathlib.Tactic.Ring
+Geo.Cx.Path	Geo.Cx.Fiber Mathlib.Tactic.Abel
+Geo.Cx.AW	Geo.Cx.Semi Geo.Cx.TowerProduct Geo.Cx.Path
+Geo.Topos.SemiPairing	Geo.Topos.PushPairing Geo.Topos.Semi Geo.Cx.AW
+Geo.Topos.StepPairing	Geo.Topos.Pairing Geo.Topos.Step
+Geo.Topos.GodPairing	Geo.Topos.SemiPairing Geo.Topos.StepPairing Geo.Topos.Rpush
+Geo.Topos.GodAction	Geo.Topos.GodPairing Geo.Topos.GodData
+Geo.Topos.GodShift	Geo.Topos.GodAction Geo.Topos.FiberSeq
+Geo.Kahler.PureWeight	Geo.Kahler.Weight Geo.TopSite.Partition Geo.Topos.GodShift
+Geo.Analytic.FormSupport	Geo.Analytic.FormChart
+Geo.Kahler.LefTriple	Mathlib.Algebra.Lie.OfAssociative Mathlib.RingTheory.Nilpotent.Exp Mathlib.Algebra.Algebra.Rat Mathlib.Algebra.Lie.AdjointAction.Basic Mathlib.LinearAlgebra.Eigenspace.Basic Mathlib.Tactic.Module
+Geo.Kahler.LefFurther	Geo.Kahler.LefTriple Mathlib.Tactic.Module
+Geo.Kahler.Tangent	Geo.Analytic.ExtBar Geo.Kahler.LefFurther Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Module
+Geo.Kahler.TangentStar	Geo.Kahler.Tangent Mathlib.Tactic.Module
+Geo.Kahler.Parametrix	Mathlib.Analysis.InnerProductSpace.Symmetric Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional Mathlib.Analysis.Normed.Group.Tannery Mathlib.Analysis.Normed.Module.HahnBanach
+Geo.Kahler.ChartFourier	Geo.Kahler.Parametrix Mathlib.Analysis.Calculus.ContDiff.Basic Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Algebra.Module.ZLattice.Summable Mathlib.Analysis.Calculus.SmoothSeries Mathlib.Analysis.Calculus.ContDiff.Bounds Mathlib.Analysis.Fourier.AddCircleMulti
+Geo.Kahler.Oriented	Geo.Analytic.ExtD Geo.Kahler.TangentStar Geo.Kahler.ChartFourier Mathlib.MeasureTheory.Function.Jacobian Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts Mathlib.RingTheory.Norm.Transitivity Mathlib.RingTheory.Complex
+Geo.Kahler.ManifoldIntegral	Geo.Analytic.FormSupport Geo.Analytic.FormFun Geo.Analytic.Bump Geo.Kahler.Oriented
+Geo.Kahler.EllipticChart	Geo.Kahler.ChartFourier Mathlib.Analysis.Calculus.ContDiff.FiniteDimension Mathlib.Analysis.Calculus.ContDiff.Operations
+Geo.Kahler.LocalDirac	Geo.Analytic.ExtD Geo.Kahler.TangentStar Geo.Kahler.EllipticChart Mathlib.Tactic.Module
+Geo.Kahler.GlobalStar	Geo.Kahler.ManifoldIntegral Geo.Kahler.LocalDirac
+Geo.Kahler.GlobalDirac	Geo.Kahler.GlobalStar
+Geo.Kahler.GlobalHodge	Geo.Kahler.GlobalDirac Geo.Analytic.FormDolbeault Mathlib.Tactic.Module
+Geo.Kahler.CupOp	Geo.Cx.Pairing Mathlib.LinearAlgebra.Trace Mathlib.Tactic.Ring
+Geo.Kahler.Harmonic	Geo.Kahler.GlobalHodge Geo.Kahler.CupOp Mathlib.Analysis.InnerProductSpace.Trace
+Geo.Kahler.Purity	Geo.Kahler.Harmonic Geo.Analytic.FormFil Geo.Analytic.FormCx
+Geo.Kahler.PureHol	Geo.Analytic.FilteredComparison Geo.Analytic.FormResolution Geo.Kahler.PureWeight Geo.Kahler.Purity
+Geo.TopSite.SoftMetrizable	Geo.TopSite.Compute Mathlib.Topology.Metrizable.Basic Mathlib.Topology.Metrizable.Uniformity Mathlib.Topology.EMetricSpace.Paracompact Mathlib.Topology.MetricSpace.HausdorffDistance
+Geo.Kahler.PuncturedGerm	Geo.TopSite.SoftMetrizable Geo.Analytic.FormSoft Geo.Analytic.FormDiagram Geo.Kahler.Punctured Mathlib.Topology.EMetricSpace.Paracompact Mathlib.Topology.Metrizable.Uniformity
+Geo.Kahler.LogModel	Geo.Kahler.PureHol Geo.Kahler.PuncturedGerm
+Geo.Proj.Vector	Geo.Proj.Chart Geo.Point.Yoneda
+Geo.An.CP	Geo.Proj.Vector Geo.An.Separated Geo.An.Polynomial
+Geo.Kahler.Projective	Geo.Kahler.GlobalStar Geo.An.CP Geo.An.Immersion
+Geo.Proj.Relative	Geo.Proj.Defs Geo.Point.Yoneda
+Geo.An.Hadamard	Geo.Analytic.SCV Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+Geo.An.HolDiff	Geo.An.HolRing Geo.Smooth.RingTangentDefs Mathlib.Analysis.Calculus.FDeriv.Basic Geo.An.Henselian Geo.An.Hadamard
+Geo.An.Tangent	Geo.An.HolOs Geo.An.HolDiff Mathlib.Analysis.Calculus.FDeriv.Mul
+Geo.An.IFT	Geo.An.Immersion Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+Geo.An.TangentManifold	Mathlib.LinearAlgebra.Dual.Lemmas Geo.An.Tangent Geo.An.IFT
+Geo.An.TangentComparison	Geo.An.TangentManifold Geo.An.Smooth Geo.An.Sheaf
+Geo.Kahler.Scheme	Geo.Kahler.Projective Geo.Proj.Relative Geo.An.TangentComparison Geo.An.Arrow Geo.An.Proper
+Geo.Topos.Radjoint	Geo.Topos.SkySplit
+Geo.Log.Divisors	Geo.Log.LogSch Geo.Ideal.FG
+Geo.Smooth.Closed	Geo.Smooth.Criterion Geo.Smooth.SNCBasic
+Geo.Smooth.SNCExponent	Geo.Smooth.Closed
+Deep.Frob.Free	Geo.Log.Assoc Mathlib.Algebra.BigOperators.Finsupp.Basic
+Geo.Log.SNCDivisors	Geo.Log.Divisors Geo.Smooth.SNCExponent Deep.Frob.Free
+Deep.Frob.Lift	Geo.Log.Assoc Mathlib.RingTheory.Ideal.Maps Mathlib.RingTheory.Nilpotent.Basic Mathlib.Basic.Finite.Sum
+Deep.Frob.LiftSquare	Deep.Frob.Lift Geo.Log.Diff Mathlib.LinearAlgebra.Basis.Defs Mathlib.RingTheory.Ideal.Operations Mathlib.Algebra.TrivSqZeroExt.Ideal Mathlib.RingTheory.Noetherian.Nilpotent Mathlib.RingTheory.Ideal.Quotient.Operations
+Deep.Frob.LiftChart	Deep.Frob.LiftSquare Deep.Frob.Free Deep.Frob.Localized
+Shared.SchemeFrobenius	Geo.Point.SFT Mathlib.Algebra.CharP.Frobenius
+Geo.Smooth.NilLift	Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective Mathlib.AlgebraicGeometry.Morphisms.FlatMono Geo.Smooth.Affine
+Deep.Frob.MainPD	Mathlib.RingTheory.DividedPowers.DPMorphism
+Deep.Frob.Scheme	Deep.Frob.LogStalk Deep.Frob.LiftChart Deep.Frob.LocalizedStalk Geo.Log.Chart Shared.SchemeFrobenius Geo.Smooth.Defs Geo.Smooth.NilLift Geo.Smooth.Criterion Geo.Ideal.Defs Geo.Ideal.Sp Geo.Ideal.Point Deep.Frob.MainPD
+Geo.QC.Free	Geo.QC.Defs
+Geo.QC.Finite	Geo.QC.Free Geo.QC.BaseChangeExact Mathlib.Algebra.Module.FinitePresentation Mathlib.RingTheory.LocalRing.Module Mathlib.Topology.Compactness.Compact
+Geo.Log.SNCBundle	Geo.Log.Family Geo.Log.SNCDivisors Deep.Frob.Scheme Geo.QC.Defs Geo.QC.Finite
+Geo.Log.DivisorSpec	Geo.Log.Divisors Geo.Smooth.SNCDefs Geo.Point.Basic
+Geo.Log.Boundary	Geo.Log.SnPair Geo.Log.SNCBundle Geo.Log.DivisorSpec
+Geo.Log.Stratum	Geo.Deligne.SnPair Geo.Point.Sub Geo.Smooth.Closed Geo.Proj.BaseChange
+Geo.Log.ResidueSpec	Geo.Log.WeightSh Geo.Log.Boundary Geo.Log.Stratum Geo.Log.LogHol Geo.TopSite.Partition Geo.Topos.FiberSeq Geo.An.SFT Mathlib.Data.Finset.Sort
+Geo.Kahler.LogPurityProof	Geo.Analytic.Integration Geo.Kahler.LogModel Geo.Kahler.Scheme Geo.Topos.Radjoint Geo.Smooth.SNCBasic Geo.Log.ResidueSpec Geo.Analytic.FilteredComparison Geo.Kahler.LogPurity Geo.Kahler.Punctured
+Geo.Log.OpenSpec	Geo.Log.Compact
+Geo.QC.Devissage	Geo.QC.HFinite Geo.Topos.Trunc Geo.Topos.AbShift
+Geo.ModSh.Coact	Geo.Log.AssocSh Mathlib.LinearAlgebra.Span.Defs Mathlib.LinearAlgebra.BilinearMap
+Geo.ModSh.BC	Geo.ModSh.Restrict Geo.QC.BaseChange Geo.ModSh.Coact
+Geo.QC.Comparison	Geo.QC.Devissage Geo.QC.Cohom Geo.QC.Defs Geo.Proj.Defs Geo.ModSh.BC
+Shared.TaylorSeries	Mathlib.Algebra.Polynomial.Taylor Mathlib.RingTheory.PowerSeries.Substitution Mathlib.Analysis.Analytic.Polynomial Mathlib.Analysis.Analytic.Order Mathlib.RingTheory.PowerSeries.Derivative Mathlib.RingTheory.PowerSeries.Order Mathlib.RingTheory.PowerSeries.Inverse Mathlib.Analysis.Complex.TaylorSeries Mathlib.Analysis.Complex.Liouville Mathlib.Analysis.Analytic.OfScalars
+Geo.Katz.HolFunc	Mathlib.Topology.Sets.Opens Shared.TaylorSeries Geo.An.HolRing
+Geo.QC.Disk	Geo.QC.Scalar Geo.An.Sheaf Geo.Katz.HolFunc Mathlib.AlgebraicGeometry.Morphisms.Flat Mathlib.RingTheory.Flat.TorsionFree
+Geo.QC.GAGA	Geo.QC.Comparison Geo.QC.Disk
+Geo.An.StalkSmooth	Geo.An.Smooth Geo.An.Sheaf Geo.Smooth.NilLift Geo.An.SmoothLift Geo.An.Henselian
+Geo.Katz.AbsBC	Geo.Log.Hol Geo.Log.OmegaBC Geo.An.Sheaf Mathlib.Algebra.TrivSqZeroExt.Basic Mathlib.Analysis.Calculus.FDeriv.Mul
+Geo.Log.HolBC	Geo.Log.Analyzed Geo.Log.OmegaBC Mathlib.AlgebraicGeometry.Morphisms.Smooth Geo.Katz.AbsBC Geo.An.StalkSmooth
+Geo.Katz.DiffTerms	Geo.Log.FormsBC Geo.Log.Diagram Geo.QC.Comparison
+Geo.Log.EvalComparison	Geo.Log.EvalSpec Geo.Katz.DiffTerms
+Geo.Log.Wedge	Geo.Log.Forms Mathlib.LinearAlgebra.ExteriorPower.Basis
+Geo.ModSh.Multi	Geo.ModSh.Pi Geo.ModSh.Coact Deep.Comonad.Finite Mathlib.LinearAlgebra.Alternating.Basic
+Geo.ModSh.Tensor	Geo.ModSh.Coact Geo.ModSh.Fallback Mathlib.LinearAlgebra.TensorProduct.Associator Deep.Lisse.Near
+Geo.ModSh.Generates	Geo.ModSh.Tensor Deep.Lisse.Near
+Geo.Wedge.Basic	Mathlib.LinearAlgebra.ExteriorPower.Basic
+Geo.ModSh.Exterior	Geo.ModSh.Multi Geo.ModSh.Generates Geo.Wedge.Basic
+Geo.ModSh.TopAlgebra	Geo.ModSh.Generates Geo.ModSh.Multi Geo.QC.Free
+Geo.ModSh.VB	Geo.QC.Finite Geo.ModSh.TopAlgebra
+Geo.Wedge.Basis	Geo.Wedge.Basic Mathlib.LinearAlgebra.ExteriorPower.Basis Mathlib.LinearAlgebra.Determinant
+Geo.ModSh.ExteriorTop	Geo.ModSh.Exterior Geo.ModSh.VB Geo.Wedge.Basis
+Geo.Log.WedgeSh	Geo.Log.FormsSh Geo.Log.Wedge Geo.ModSh.ExteriorTop
+Geo.Log.Bounded	Geo.Log.WedgeSh Deep.CDGASh.Cx Geo.Topos.Trunc
+Deep.CDGASh.Raw	Deep.CDGASh.Cx
+Geo.Log.RawForms	Deep.CDGASh.Raw Geo.Log.DR
+Geo.QC.AffineModel	Geo.QC.Finite Mathlib.RingTheory.Spectrum.Prime.Topology Mathlib.Algebra.Module.LocalizedModule.Basic
+Geo.Proj.Extension	Geo.TopSite.Reg Mathlib.Topology.QuasiSeparated
+Geo.QC.Scheme	Geo.QC.AffineModel Geo.Scheme.Sheaf Geo.Proj.Extension Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated Geo.ModSh.Sub Mathlib.AlgebraicGeometry.Noetherian
+Geo.Log.Kaehler	Geo.Log.Ordinary Mathlib.RingTheory.Kaehler.Basic
+Geo.Log.RingForms	Geo.Log.RawForms Geo.Log.FormsBC Geo.QC.Scheme Deep.ProjectiveLine.Global Deep.Frob.LocOmega Geo.QC.Scalar Geo.Log.Kaehler
+Geo.Log.Admissible	Geo.Log.CohSpec Geo.Log.Bounded Geo.Log.RingForms Geo.Log.Kaehler
+Geo.Cx.TermBC	Geo.Cx.BCSum Geo.QC.BaseChangeExact
+Geo.Cx.BackTowerExact	Geo.Cx.BackTower Geo.Cx.TowerExact Geo.Cx.Cart
+Geo.Cx.RBCExact	Geo.Cx.RBC Geo.Cx.TermBC Geo.Cx.BackTowerExact Mathlib.RingTheory.Flat.Equalizer
+Geo.Log.ComparisonProof	Geo.Log.ComparisonSpec Geo.Log.OpenSpec Geo.Log.DivisorSpec Geo.QC.GAGA Geo.An.StalkSmooth Geo.Log.HolBC Geo.Log.EvalComparison Geo.Log.Admissible Geo.Log.Boundary Geo.Cx.RBCExact
+Geo.Smooth.Regular	Mathlib.RingTheory.RegularLocalRing.Defs Mathlib.RingTheory.Length Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+Shared.AffineDimension	Mathlib.RingTheory.KrullDimension.Polynomial Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis Mathlib.Algebra.GCDMonoid.IntegrallyClosed Mathlib.RingTheory.IntegralClosure.GoingDown Mathlib.RingTheory.Jacobson.Ring Mathlib.RingTheory.KrullDimension.Field Mathlib.RingTheory.NoetherNormalization Mathlib.RingTheory.Polynomial.UniqueFactorization
+Geo.Smooth.Dimension	Geo.Point.Residue Mathlib.AlgebraicGeometry.Morphisms.FiniteType Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion Mathlib.RingTheory.AlgebraicIndependent.Basic Shared.AffineDimension
+Geo.Smooth.RegularSmooth	Geo.Smooth.Closed Geo.Smooth.Regular Geo.Smooth.Dimension Mathlib.RingTheory.RegularLocalRing.Polynomial Mathlib.RingTheory.Smooth.Flat Mathlib.RingTheory.Smooth.Field
+Geo.Spectral.Basic	Mathlib.Topology.Spectral.Basic Mathlib.Topology.Spectral.ConstructibleTopology
+Geo.Smooth.DimensionSmooth	Geo.Smooth.RegularSmooth Geo.Spectral.Basic
+Geo.Log.DivisorProof	Geo.Log.DivisorSpec Geo.Smooth.DimensionSmooth Geo.Smooth.Closed Geo.Ideal.Point
+Geo.QC.SectionsBC	Geo.QC.Scheme Geo.QC.Scalar Mathlib.AlgebraicGeometry.Morphisms.Flat
+Geo.QC.AffineExact	Geo.QC.SectionsBC Geo.Topos.AbStep Geo.TopSite.Acyclic
+Geo.QC.Affine	Geo.QC.AffineExact Geo.QC.DirectImage Geo.Topos.GodExcision
+Geo.QC.Push	Geo.QC.SectionsBC Geo.ModSh.PushTop Geo.ModSh.BC Mathlib.AlgebraicGeometry.Morphisms.Finite
+Geo.QC.CohBC	Geo.QC.Comparison Geo.QC.Affine Geo.Cx.RBCExact Geo.QC.Push
+Geo.Log.EvalProof	Geo.Log.EvalComparison Geo.Log.Admissible Geo.Proj.Projective Geo.QC.CohBC
+Geo.Log.Puncture	Geo.QC.Push
+Geo.Katz.Conn	Geo.Cx.Basic
+Geo.Katz.Jet	Deep.CDGA.Cx Geo.Cx.Cone Geo.Katz.Conn
+Geo.Log.Barrier	Geo.Log.Puncture Geo.Log.FormsSh Geo.Katz.Jet Geo.Topos.Rpush Deep.CDGASh.Cx Geo.QC.DirectImage
+Geo.Log.Contract	Geo.Log.Forms Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+Deep.Frob.LiftExchange	Deep.Frob.LiftChart Mathlib.RingTheory.Multiplicity Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic Mathlib.Basic.Finite.Sum Mathlib.RingTheory.LocalRing.ResidueField.Basic Mathlib.Logic.Equiv.Option
+Geo.Log.TwistExact	Geo.Log.Forms Geo.Katz.Jet Deep.Frob.Free Mathlib.RingTheory.Multiplicity Mathlib.RingTheory.LocalRing.ResidueField.Basic Geo.Log.Contract Deep.CDGA.Graded Geo.Log.Wedge Deep.Frob.LiftExchange
+Geo.Log.OpenProof	Geo.Log.OpenSpec Geo.Log.Boundary Geo.Log.Barrier Geo.Log.TwistExact Deep.Frob.LiftExchange Geo.Log.Open Geo.Log.WedgeSh Geo.Log.FormsBC Geo.Proj.UnitOpen Geo.QC.Affine
+Geo.Log.WeightWords	Geo.Log.Weight Deep.Frob.Free Mathlib.Data.Finset.Sort
+Geo.Log.Symbol	Geo.Log.WeightWords Geo.Log.Hol Geo.Cx.Subquot Deep.CDGA.Cx Geo.Log.UnitDlog
+Geo.Log.ResidueInjective	Geo.Log.Symbol Geo.Log.Ordinary Geo.Log.Wedge Geo.Log.UnitDlog
+Geo.Log.ResidueRow	Geo.Log.ResidueInjective Geo.Log.Contract
+Geo.Log.ResidueSh	Geo.Log.ResidueRow Geo.Log.WeightSh Geo.Log.HolSpace Geo.Topos.FiberSeq Geo.TopSite.Partition
+Geo.Log.StrictBasis	Geo.Log.Kaehler Geo.Smooth.RingDefs Geo.Smooth.RingCriterion
+Geo.An.StalkQuot	Geo.An.Sheaf Geo.An.HolDiff
+Geo.An.HolDomain	Geo.An.HolOs Geo.Analytic.Chart Mathlib.RingTheory.DiscreteValuationRing.Basic Mathlib.Analysis.Analytic.IsolatedZeros
+Geo.Log.ResidueProof	Geo.Log.ResidueSpec Geo.Log.ResidueSh Geo.Log.HolBC Geo.Log.StrictBasis Geo.An.StalkQuot Geo.An.StalkSmooth Geo.An.HolDomain Geo.QC.BaseChangeExact
+Geo.QC.Annulus	Mathlib.Analysis.Fourier.AddCircleMulti Geo.Analytic.SCV Mathlib.Analysis.Analytic.IsolatedZeros
+Geo.QC.Series	Geo.QC.Annulus Geo.Analytic.Montel Mathlib.Topology.Algebra.InfiniteSum.UniformOn
+Geo.QC.Runge	Geo.QC.Series Geo.Analytic.RungeExhaustion
+Geo.QC.Window	Geo.An.Immersion Geo.QC.GAGA Geo.QC.Runge Mathlib.AlgebraicGeometry.Morphisms.Smooth
+Geo.Proj.Twist	Geo.Proj.Line
+Geo.QC.LineDuality	Geo.QC.Cohom Geo.Proj.Twist
+Geo.Proj.Polynomial	Geo.Proj.Tautological Geo.Point.Local
+Geo.QC.PSpace	Geo.QC.LineDuality Geo.Proj.Polynomial
+Geo.Topos.FromSections	Geo.Topos.AbCohom
+MumfordTate.Refine.Cube	Mathlib.CategoryTheory.Category.Preorder Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic Mathlib.Data.Fintype.Powerset Mathlib.Data.Finset.Image
+MumfordTate.Refine.BaseChange	MumfordTate.Refine.Cube Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equifibered
+MumfordTate.Refine.Sign	MumfordTate.Refine.Cube Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+MumfordTate.Refine.CubeBase	MumfordTate.Refine.Sign MixedTate.Cell.Ops Mathlib.Algebra.Module.BigOperators
+MumfordTate.Refine.CubeCell	MumfordTate.Refine.CubeBase MixedTate.Cell.Map MumfordTate.Refine.Free
+MumfordTate.Refine.CubeCoh	MumfordTate.Refine.BaseChange MumfordTate.Refine.CubeCell MixedTate.Cell.CohOps
+MumfordTate.Refine.CubeMV	MumfordTate.Refine.CubeCoh Geo.Cx.Cart MixedTate.Cell.Devissage
+MumfordTate.Refine.OpenMV	MumfordTate.Refine.CubeMV Mathlib.Order.CompleteBooleanAlgebra
+Geo.QC.Cech	Geo.QC.Affine Geo.Topos.FromSections MumfordTate.Refine.OpenMV MixedTate.Cell.Devissage
+Geo.QC.LaurentCover	Geo.QC.Cech Mathlib.Data.Int.Interval
+Geo.Proj.TwistExtension	Geo.Proj.Extension Geo.Proj.Twist Geo.QC.Defs
+Geo.Proj.TwistQC	Geo.Proj.Twist Geo.QC.Defs Geo.QC.Free
+Geo.Proj.LineExtension	Geo.Proj.LineScheme Geo.Proj.TwistExtension Geo.Proj.TwistQC Geo.QC.Scheme
+Geo.QC.Plane	Geo.QC.PSpace Geo.QC.LaurentCover Geo.Proj.LineExtension Geo.Proj.TwistQC
+Geo.Proj.Ample	Geo.Proj.Tautological Mathlib.AlgebraicGeometry.QuasiAffine Geo.Proj.BaseChange
+Geo.Proj.VeryAmple	Geo.Proj.Ample Geo.Proj.Segre Geo.Proj.Projective
+Geo.Proj.AmplePowers	Geo.Proj.Ample Geo.Proj.VeryAmple Geo.Proj.LineExtension
+Geo.Proj.AmpleQC	Geo.Proj.AmplePowers Geo.Proj.LineExtension Geo.QC.Free
+Geo.QC.PSpaceProof	Geo.QC.Plane
+Geo.QC.Projective	Geo.QC.Comparison Geo.QC.Plane Geo.Proj.AmpleQC Geo.ModSh.VB Geo.QC.DirectImage Geo.QC.Push Geo.QC.PSpaceProof
+Geo.ModSh.Pull	Geo.ModSh.BC Geo.ModSh.Coact
+Geo.QC.CompareResolution	Geo.QC.Projective Geo.ModSh.Pull Mathlib.Algebra.FiveLemma
+Geo.QC.WindowClosed	Geo.QC.Window Geo.QC.CompareResolution Geo.An.StalkQuot
+Geo.Smooth.PDSpec	Mathlib.RingTheory.Smooth.Basic Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
+Geo.Smooth.PD	Geo.Smooth.Regular Geo.Smooth.PDSpec Mathlib.RingTheory.Regular.Free Mathlib.RingTheory.PicardGroup Mathlib.Algebra.Algebra.Epi Mathlib.Algebra.Module.StablyFree.Basic Geo.Smooth.RegularSmooth Shared.AffineDimension Mathlib.Algebra.Module.StablyFree.FreeOfInvertible Mathlib.LinearAlgebra.Span.TensorProduct Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness Mathlib.RingTheory.Ideal.IsPrincipal Mathlib.RingTheory.Ideal.UFD Mathlib.RingTheory.LocalProperties.ProjectiveDimension Mathlib.RingTheory.Regular.IsSMulRegular
+Geo.QC.AcyclicPD	Geo.QC.CompareResolution Geo.Smooth.PD Mathlib.AlgebraicGeometry.Morphisms.Smooth
+Geo.QC.Homogeneous	Geo.QC.Runge Geo.QC.LaurentCover Geo.Katz.HolFunc
+Geo.QC.CPBox	Geo.QC.Window Geo.An.CP Geo.QC.Homogeneous Geo.Proj.Line
+Geo.An.PrincipalFlat	Mathlib.RingTheory.RingHom.Flat Mathlib.RingTheory.Noetherian.Basic Mathlib.RingTheory.Nakayama Mathlib.RingTheory.Flat.Tensor Mathlib.RingTheory.Flat.EquationalCriterion
+Geo.An.NoethSpec	Geo.An.HolOs Mathlib.RingTheory.Noetherian.Defs Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+Geo.An.Weierstrass	Geo.Analytic.SCV Mathlib.Analysis.Analytic.Order Mathlib.Analysis.Complex.RemovableSingularity Mathlib.Analysis.Complex.LocallyUniformLimit Mathlib.Analysis.Normed.Operator.Banach
+Geo.An.Noetherian	Geo.An.NoethSpec Geo.An.Weierstrass Geo.Analytic.Chart Geo.An.HolDiff Geo.An.Henselian Mathlib.RingTheory.Noetherian.Basic
+Geo.Ideal.Map	Geo.Ideal.Basic
+Geo.Point.AffSpace	Mathlib.AlgebraicGeometry.AffineSpace Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion Geo.Point.Cart
+Geo.An.StalkFlat	Geo.An.StalkQuot Geo.An.StalkSmooth Geo.Ideal.Defs Geo.An.PrincipalFlat Geo.An.TangentComparison Geo.An.Noetherian Geo.An.HolDomain Geo.Smooth.DimensionSmooth Geo.Smooth.Closed Geo.Ideal.Map Geo.Ideal.Point Geo.Point.AffSpace
+Geo.Proj.VectorLine	Geo.Proj.Vector Geo.Proj.Tautological
+Deep.ProjectiveLine.Line	Deep.ProjectiveLine.Global Geo.Proj.Chart
+Deep.ProjectiveLine.Smooth	Deep.ProjectiveLine.Line Mathlib.AlgebraicGeometry.Morphisms.Smooth Geo.Smooth.Affine
+Geo.QC.GAGAProof	Geo.QC.WindowClosed Geo.QC.AcyclicPD Geo.QC.CPBox Geo.An.StalkFlat Geo.Proj.VectorLine Deep.ProjectiveLine.Smooth
+Geo.Blowup.RelAmple	Geo.Blowup.Proper Geo.Proj.Ample
+Geo.Proj.AmpleRel	Geo.Proj.AmplePowers Geo.Proj.LineExtension
+Geo.Ideal.Power	Geo.Ideal.Line
+Geo.Blowup.Projective	Geo.Blowup.RelAmple Geo.Proj.AmpleRel Geo.Proj.AmplePowers Geo.Proj.Projective Geo.Ideal.Power
+Geo.Resolution.Place	Geo.Smooth.Defs Geo.Smooth.RingTangentDefs Geo.Point.Local Geo.Smooth.Basic Geo.Smooth.RingTangent
+Geo.Resolution.Clean	Geo.Resolution.Place Geo.Smooth.Criterion Geo.Smooth.Closed Mathlib.RingTheory.Smooth.Field
+Geo.Smooth.Difference	Geo.Smooth.Affine Geo.Smooth.NilLift Geo.Smooth.Tangent
+Geo.Resolution.Filtration	Geo.Resolution.Clean Geo.Smooth.Difference
+Geo.Resolution.Modulo	Geo.Resolution.Filtration Geo.Ideal.Colon
+Geo.Resolution.Move	Geo.Resolution.Modulo
+Geo.Resolution.Border	Geo.Resolution.Move
+Geo.Blowup.Smooth	Geo.Blowup.AffineSpace
+Geo.Resolution.Geom	Geo.Resolution.Move Geo.Blowup.Smooth
+Geo.Blowup.Dim	Geo.Blowup.Smooth Geo.Smooth.Closed
+Geo.Resolution.Scene	Geo.Resolution.Border Geo.Resolution.Geom Geo.Blowup.Proper Geo.Blowup.Dim
+Geo.Resolution.SceneBorder	Geo.Resolution.Scene Geo.Smooth.SNCDefs Geo.Smooth.Closed
+Geo.Resolution.Derivative	Geo.Resolution.Filtration
+Geo.Resolution.Spread	Geo.Resolution.Scene Geo.Resolution.Derivative Geo.Smooth.Difference
+Geo.Resolution.Lift	Geo.Resolution.Move Geo.Resolution.Derivative
+Geo.Resolution.Problem	Geo.Resolution.Lift Geo.Resolution.Border Mathlib.Data.PNat.Basic
+Geo.Resolution.Contact	Geo.Resolution.Problem
+Geo.Resolution.Family	Geo.Resolution.Spread Geo.Resolution.Contact
+Geo.Resolution.Bound	Geo.Resolution.Problem
+Geo.Resolution.Probe	Geo.Resolution.Problem
+Geo.Resolution.Axis	Geo.Resolution.Probe
+Geo.Resolution.Order	Geo.Resolution.Axis Geo.Resolution.Geom Geo.Ideal.Map
+Geo.Resolution.Start	Geo.Resolution.Bound Geo.Resolution.Contact Geo.Resolution.Order
+Geo.Resolution.Coefficient	Geo.Resolution.Contact
+Geo.Resolution.Wall	Geo.Resolution.Coefficient
+Geo.Resolution.Simple	Geo.Resolution.Family Geo.Resolution.Wall
+Geo.Resolution.Strip	Geo.Resolution.Bound Geo.Resolution.Contact
+Geo.Resolution.Companion	Geo.Resolution.Bound Geo.Resolution.Contact Geo.Resolution.Order
+Geo.Resolution.Bounded	Geo.Resolution.Simple Geo.Resolution.Strip Geo.Resolution.Companion
+Geo.Resolution.Algorithm	Geo.Resolution.Family Geo.Resolution.Start Geo.Resolution.Bounded
+Geo.Resolution.Run	Geo.Resolution.Scene Geo.Resolution.Algorithm
+Geo.Resolution.Journey	Geo.Resolution.SceneBorder Geo.Resolution.Run Geo.Blowup.Projective Geo.Proj.Projective
+Geo.Resolution.Extraction	Geo.Resolution.Journey Geo.Ideal.Map Geo.Proj.Projective
+Geo.Proj.AmpleClopen	Geo.Proj.AmpleRel
+Geo.Resolution.Disjoint	Geo.Blowup.Projective Geo.Proj.AmpleClopen Geo.Ideal.Map
+Geo.Proj.ProjectiveClopen	Geo.Proj.Projective Geo.Proj.VeryAmple
+Geo.Resolution.Vertical	Geo.Resolution.Extraction Geo.Resolution.Disjoint Geo.Smooth.DimensionSmooth Mathlib.AlgebraicGeometry.Morphisms.Smooth Geo.Proj.ProjectiveClopen
+Geo.Resolution.Horizontal	Geo.Resolution.Journey Geo.Resolution.Spread Geo.Ideal.Map
+Geo.Scheme.StalkInstances	Geo.Scheme.Stalk Mathlib.AlgebraicGeometry.Noetherian Mathlib.AlgebraicGeometry.Properties Mathlib.AlgebraicGeometry.FunctionField
+Geo.Ideal.Multiplicity	Geo.Ideal.FG Geo.Scheme.StalkInstances Mathlib.RingTheory.Length Geo.Smooth.Dimension Mathlib.RingTheory.KrullDimension.Regular Mathlib.RingTheory.OrderOfVanishing.Basic Mathlib.RingTheory.LocalRing.Length
+Geo.Ideal.Decompose	Geo.Ideal.Multiplicity Geo.Ideal.Colon
+Geo.Smooth.Split	Geo.Smooth.DimensionSmooth Geo.Ideal.Decompose Geo.Smooth.Reduced
+Geo.Ideal.Dense	Geo.Ideal.Basic Geo.Proj.UnitOpen
+Geo.Resolution.Output	Geo.Resolution.Spec Geo.Blowup.Projective Geo.Resolution.Vertical Geo.Resolution.Horizontal Geo.Smooth.Split Geo.Proj.Projective Geo.Ideal.Dense Geo.Ideal.Decompose
+Geo.Resolution.Main	Geo.Resolution.Spec Geo.Resolution.Output Geo.Proj.AmplePowers Geo.Proj.Projective Geo.Smooth.Reduced Geo.Smooth.SNCBasic Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+Geo.SA.Cut	Geo.SA.Topology Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+Geo.SA.Layer	Geo.SA.Cut
+Geo.SA.Sweep	Geo.SA.Layer Mathlib.Analysis.Calculus.Deriv.Polynomial Mathlib.Analysis.Calculus.LocalExtr.Basic Mathlib.Analysis.Calculus.Deriv.MeanValue
+Geo.SA.Triangulate	Geo.SA.Sweep Mathlib.Order.Interval.Set.IsoIoo
+Geo.SA.TopologyStep	Geo.SA.Topology Geo.SA.Triangulate
+Geo.Betti.Turn	Geo.Betti.Path Mathlib.Analysis.SpecialFunctions.Complex.Log Mathlib.Topology.Homotopy.Lifting Mathlib.Topology.ContinuousMap.Algebra Mathlib.Analysis.Complex.CoveringMap
+Geo.Betti.Interior	Geo.Betti.Subdivision Geo.Betti.Germ Geo.Betti.Relative Lefschetz.TopCart
+Geo.Betti.Units	Geo.Betti.Turn Geo.Betti.Interior Mathlib.Analysis.Complex.Convex
+Geo.Betti.FinType	Geo.Betti.Units Geo.Betti.Relative Geo.Cx.HBCExact Geo.Betti.Interior Mathlib.RingTheory.Noetherian.Basic
+Lefschetz.HBFiniteProof	Lefschetz.HBFinite Geo.Betti.FinType Geo.Betti.AnRegular Geo.Along.HBC MixedTate.Cell.Vanish

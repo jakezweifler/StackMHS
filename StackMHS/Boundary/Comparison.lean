@@ -2,6 +2,19 @@ module
 
 public import StackMHS.Weights.Basic
 public import StackMHS.Duality.Basic
+public import StackMHS.Boundary.TowerComparison
+public import StackMHS.Boundary.Compactified
+public import StackMHS.Boundary.UnionRanks
+public import StackMHS.Boundary.ClosedWeights
+public import StackMHS.Boundary.ActionNerve
+public import StackMHS.Boundary.PresentationComparison
+public import StackMHS.Boundary.RelativeLocalization
+public import StackMHS.Boundary.RelativeGroupoid
+public import StackMHS.Boundary.RelativeGroupoidForget
+public import StackMHS.Boundary.RelativeGroupoidProper
+public import StackMHS.Boundary.RelativeWeights
+public import StackMHS.Hodge.FiniteTransferCech
+public import StackMHS.Boundary.SingularComparison
 
 /-!
 # From the weight-zero row to boundary homology

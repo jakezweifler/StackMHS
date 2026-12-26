@@ -5,6 +5,6 @@ public import StackMHS.Boundary.Comparison
 /-!
 # StackMHS
 
-Import this module for the full library. Individual developments can import
-the smallest module they need.
+Import this module for the integrated geometric and linear library.
+Use `StackMHS.Stacks` for the additional big fppf quotient-stack interface.
 -/

@@ -1,6 +1,9 @@
 module
 
 public import StackMHS.Betti.Basic
+public import StackMHS.Descent.CommonRefinement
+public import StackMHS.Descent.DoubleCechScheme
+public import StackMHS.Descent.BisimplicialStabilization
 
 /-!
 # Descent along an étale atlas

@@ -10,3 +10,9 @@
 *.so
 *.dylib
 *.dll
+
+# Local development instructions and session notes
+/AGENTS.md
+/docs/STATE.md
+/docs/LOG.md
+/docs/handoffs/

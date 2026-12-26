@@ -2,10 +2,58 @@
 
 Mixed Hodge theory for complex Deligne–Mumford stacks in Lean 4.
 
-**Status.** The project currently defines the module structure and import dependencies.
-The constructions and comparison theorem below are goals.
+The library proves strictness for rational mixed Hodge morphisms and short
+exactness of weight steps, graded pieces and Hodge steps. It includes
+subquotients, the abelian category, pure graded structures, tensor products,
+duals and Tate twists. The geometric development includes singular and
+relative cohomology, a finite complex model for schemes, Betti finiteness,
+change of coefficients, geometric weights and type (0,0) in degree zero.
+The geometric comparison and opposition theorem `Geo.Mixed` is proved.
+[Hodge/Scheme](StackMHS/Hodge/Scheme.lean) gives geometric mixed Hodge
+structures on ordinary, relative and stabilized simplicial cohomology,
+smooth projective purity and smooth or étale Čech descent. Compact supports
+use a proper pair, independent of compactification and functorial for proper
+pullback and open extension by zero. The localization sequence is exact on
+weight steps, graded weight pieces and Hodge steps. For scheme groupoids
+with separated finite-type objects and arrows, the library gives a functorial
+MHS on nerve cohomology. It factors through localization at fully faithful
+smooth covers and split refinements, respects 2-isomorphisms and inverts
+smooth Morita equivalences. On schemes it recovers the singular MHS naturally.
+With `StackMHS.Stacks`, [DMStack.ofStack](StackMHS/Hodge/DMStack.lean)
+applies to separated finite-type DM stacks over a field embedded in ℂ on
+the chosen big fppf site. Ordinary cohomology defined by a nerve carries a
+rational MHS. The comparison between any two SFT scheme models is canonical.
+Pullback is functorial on 1-morphisms modulo 2-isomorphism. The construction
+also applies to finite-type stacks with affine diagonal.
 
-## First theorem
+For finite G the ordinary MHS of the fppf quotient [X/G] is the invariant
+substructure of singular cohomology. Equivariant maps induce the usual
+pullback on invariants. A [change of finite group](StackMHS/Hodge/ChangeGroup.lean)
+on the same scheme gives a split injection, and a surjective group map
+gives an isomorphism. In particular H⁰(BG) is ℚ(0) and all other degrees
+vanish. For a proper étale source the whole groupoid MHS
+is a direct summand of the object cohomology, pure if the objects are
+smooth projective. Compact supports of finite actions are computed using
+equivariant compactifications. The [long exact sequence](StackMHS/Boundary/RelativeQuotient.lean)
+uses ordinary pullback between the ambient and boundary stacks. Its
+[weight formulas](StackMHS/Boundary/RelativeQuotientWeights.lean) compute
+the highest compactly supported grade as the kernel on ordinary grades.
+
+For compatible actions on a smooth
+quasi-projective compactification with a finite closed boundary cover with
+smooth intersections, equivariant perfect duality on the scheme implies the
+surjection onto homology of the signed orbit complex. Its kernel is the
+penultimate weight. The geometric duality input remains open.
+
+The [mathematical roadmap](docs/MHS.md) lists the proved results, their
+hypotheses and the remaining work. The [upstream source index](docs/OpenAI.md)
+traces the geometric comparison proof. See the [Lean tests](tests) for
+examples, theorem signatures and axiom checks.
+
+Comparison with an independent theory of stack Betti cohomology, compact
+supports for general stacks and the boundary comparison below remain open.
+
+## Boundary comparison goal
 
 Let $U$ be a smooth connected separated complex Deligne–Mumford stack of pure
 dimension $d$ with a smooth proper compactification $X$ and normal crossings
@@ -28,9 +76,10 @@ a cell with $p$ branches has dimension $p-1$.
 | Directory | Responsibility |
 | --- | --- |
 | [Betti](StackMHS/Betti) | Rational cochains, relative cohomology and compact supports on schemes |
+| [Geometry](StackMHS/Geometry) | Algebraic and analytic inputs for the comparison theorems |
 | [Descent](StackMHS/Descent) | Étale atlases, Čech nerves and independence of presentation |
 | [Hodge](StackMHS/Hodge) | Filtered linear algebra, mixed Hodge structures on stack cohomology and purity |
-| [Duality](StackMHS/Duality) | Trace and perfect pairing in complementary degrees |
+| [Duality](StackMHS/Duality) | Planned geometric trace and perfect pairing in complementary degrees |
 | [Boundary](StackMHS/Boundary) | Ordered branches, sign action and augmented cochains |
 | [Weights](StackMHS/Weights) | Resolution of extension by zero, weight spectral sequence and weight-zero injection |
 
@@ -41,25 +90,26 @@ complexes stay downstream.
 
 ## Build
 
-The toolchain is Lean 4.36.0. The mathlib and Stacks revisions match the
-moduli project. Keep the committed Lake manifest to reuse those revisions.
+The toolchain is Lean 4.36.0. The [Lake manifest](lake-manifest.json)
+pins the mathlib and AxiomMath/Stacks revisions.
 
 ```sh
 lake build StackMHS
 ```
 
-For a smaller target, use `lake build StackMHS.Boundary.Basic`.
-Import `StackMHS` for the whole library.
+For the linear library alone, use `lake build StackMHS.Hodge.Basic`.
+Import `StackMHS` for the integrated library. Build the additional quotient
+stack interface before running the tests, which exercise both entry points
+and include checks of hypotheses and axiom reports.
 
-### Local cache reuse
+```sh
+lake build StackMHS.Stacks
+lake env bash -c 'for test in tests/*.lean; do lean "$test" || exit 1; done'
+```
 
-When the toolchain and dependency revisions match `../moduli-wt0-research`,
-you can link each dependency’s `.lake/build` directory to its counterpart
-in that checkout. Keep the project’s own `.lake/build` separate.
+## Upstream code
 
-To follow the temporary Stacks cache, link `.lake/package-overrides.json`
-to `../moduli-wt0-research/.lake/package-overrides.json`. In a new Slurm job,
-run `python3 stacks-cache.py use` from the moduli checkout to activate its
-cache for both projects. While the cache is inactive, Lake uses the regular
-Stacks build. Remove the local links before changing dependency versions
-or cleaning shared builds.
+Individual ports retain their source paths and changes. The original OpenAI
+Lean files are covered by the [Apache 2.0 license](licenses/OpenAI-math-Apache-2.0.txt).
+Adaptations from mathlib retain the [mathlib license](licenses/mathlib-Apache-2.0.txt).
+The library uses the project's pinned Lean and mathlib versions throughout.

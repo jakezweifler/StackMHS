@@ -1,5 +1,8 @@
 module
 
+public import StackMHS.Boundary.Chains
+public import StackMHS.Boundary.Singular
+
 /-!
 # Augmented boundary cochains
 
