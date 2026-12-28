@@ -29,6 +29,9 @@ public import StackMHS.Boundary.AtlasStrataStack
 public import StackMHS.Boundary.AtlasStrataFirst
 public import StackMHS.Boundary.AtlasStrataZero
 public import StackMHS.Geometry.QuotientFunctor
+public import StackMHS.Boundary.AtlasGermStack
+public import StackMHS.Boundary.AtlasGermTop
+public import StackMHS.Boundary.AtlasGermTate
 
 /-!
 # StackMHS with algebraic stacks on the big fppf site

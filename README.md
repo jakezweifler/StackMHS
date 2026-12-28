@@ -66,27 +66,68 @@ hypotheses and the remaining work. The [upstream source index](docs/OpenAI.md)
 traces the geometric comparison proof. See the [Lean tests](tests) for
 examples, theorem signatures and axiom checks.
 
-Comparison with an independent theory of stack Betti cohomology, compact
-supports for general stacks and the boundary comparison for arbitrary
-normal crossings remain open.
+## Poincaré duality and the boundary of a proper DM pair
 
-## General boundary comparison goal
-
-Let $U$ be a smooth connected separated complex Deligne–Mumford stack of pure
-dimension $d$ with a smooth proper compactification $X$ and normal crossings
-boundary $D$. Write $B$ for the symmetric boundary complex of $(X,D)$.
-For $r+k+1=2d$, the goal over $\mathbb{Q}$ is a natural surjection
+Fix a smooth proper complex DM stack $X$ of pure dimension $d$ with a
+reduced normal crossings divisor $D$, possibly with self-intersections.
+Use an [NC atlas](StackMHS/Boundary/NormalCrossings.lean) with separated
+finite-type object and arrow schemes and let $U=X\setminus D$.
+[Duality on the stack](StackMHS/Boundary/AtlasGermStack.lean) gives a
+perfect rational cup and trace pairing. It allows nonproper charts,
+source and target maps. For $i+m=2d$, the adjoint is an
+[isomorphism of mixed Hodge structures](StackMHS/Boundary/AtlasGermTop.lean)
 
 $$
-H^r(U;\mathbb{Q}) \twoheadrightarrow
-\widetilde H_k(B;\mathbb{Q}).
+H^i(U;\mathbb Q) \cong H^m(X,D;\mathbb Q)^\vee(-d).
 $$
 
-First identify reduced boundary cohomology in degree $k$ with
-$W_0 H_c^{k+1}(U;\mathbb{Q})$. Transpose the inclusion into compactly supported
-cohomology using Poincaré duality and finite-dimensional cellular duality.
-The shift comes from counting branches. Level zero is the augmentation and
-a cell with $p$ branches has dimension $p-1$.
+Write $B$ for the symmetric boundary complex constructed from ordered
+distinct branches of the normalization. The augmentation uses the ambient
+components. For $k\geq -1$, reduced cohomology in degree $k$ identifies
+with [weight zero in relative degree $k+1$](StackMHS/Boundary/PresentationWeightZero.lean).
+Dualizing gives a [short exact sequence](StackMHS/Boundary/AtlasGermTate.lean)
+of mixed Hodge structures for $i=2d-k-1$,
+
+$$
+0 \longrightarrow W_{2d-1} H^i(U) \longrightarrow H^i(U)
+\longrightarrow \widetilde H_k(B;\mathbb Q)(-d) \longrightarrow 0.
+$$
+
+Thus $\operatorname{gr}^W_{2d} H^i(U)$ is reduced boundary homology
+with the Tate structure of type $(d,d)$. For disconnected $X$, the
+augmentation has one generator per ambient component. For connected $X$,
+this is the usual reduced homology, including degree $-1$.
+
+These results use the specified compactified pair.
+Comparisons under changes of compactification and of geometric boundary
+atlas, intrinsic compact supports for general stacks and comparison with an
+independent construction of stack Betti cohomology remain open.
+
+### Using the boundary theorems in Lean
+
+Import `StackMHS.Stacks`. All names in the table belong to
+`StackMHS.Boundary.NCAtlas`. The [public import test](tests/BoundaryPublic.lean)
+shows the complete inputs and obtains a preimage of any boundary class.
+
+| Result | Lean expression |
+| --- | --- |
+| Rational boundary map | `A.stackBoundary hS hp hd k hk hi` |
+| Surjectivity | `A.stackBoundary_surjective hS hp hd k hk hi` |
+| Kernel $W_{2d-1}$ | `A.stackBoundary_ker hS hp hd k hk hi` |
+| Rational top-weight equivalence | `A.stackBoundary_top hS hp hd k hk hi` |
+| Top-weight isomorphism of mixed Hodge structures | `A.stackBoundary_topIso hS hp hd k hk hi` |
+| Short exact sequence in mixed Hodge structures | `A.stackBoundary_shortExact hS hp hd k hk hi` |
+
+Here `A : NCAtlas (Sp ℂ)` presents the compactified pair. The site contains
+the base by `hS`, and `hp` is properness of the structure morphism of
+`A.ambientStack hS`. Supply smoothness of the object scheme and `IsSFT`
+for both schemes as instances. The proof `hd` says the relative dimension
+of the object scheme is `d` everywhere. Use `hk : -1 ≤ k` and
+`hi : i + k + 1 = 2 * (d : ℤ)`. For a fixed `k`, one can write
+`A.stackBoundary_topIso hS hp hd (i := 2 * (d : ℤ) - k - 1) k hk (by omega)`.
+
+The [hypothesis audit](docs/MHS.md#hypotheses-of-the-stack-theorems)
+explains the bundled data, the maps and their scope.
 
 ## Where to work
 
@@ -96,14 +137,13 @@ a cell with $p$ branches has dimension $p-1$.
 | [Geometry](StackMHS/Geometry) | Algebraic and analytic inputs for the comparison theorems |
 | [Descent](StackMHS/Descent) | Étale atlases, Čech nerves and independence of presentation |
 | [Hodge](StackMHS/Hodge) | Filtered linear algebra, mixed Hodge structures on stack cohomology and purity |
-| [Duality](StackMHS/Duality) | Scheme Poincaré duality, functoriality under isomorphisms and the Tate-valued pairing |
-| [Boundary](StackMHS/Boundary) | Ordered branches, sign action and augmented cochains |
+| [Duality](StackMHS/Duality) | Scheme Poincaré duality, descent of cochain germs and integration on étale groupoids |
+| [Boundary](StackMHS/Boundary) | Ordered branches, signed resolution, stack duality and top weight |
 | [Weights](StackMHS/Weights) | Resolution of extension by zero, weight spectral sequence and weight-zero injection |
 
-[Boundary/Comparison.lean](StackMHS/Boundary/Comparison.lean) brings weights and
-duality together. The moduli application can import `StackMHS` and match the
-boundary cochains with its existing cellular complex. Curves and graph
-complexes stay downstream.
+Import `StackMHS.Stacks` for the fppf quotient-stack statements.
+The [duality tests](tests/AtlasGermStack.lean) and [top-weight tests](tests/AtlasGermTate.lean)
+show the hypotheses and indexing. Curves and graph complexes stay downstream.
 
 ## Build
 

@@ -14,6 +14,14 @@ public import StackMHS.Duality.RetractPairing
 public import StackMHS.Hodge.FiniteTransferGroupoidInt
 public import StackMHS.Boundary.OrderedFullFinite
 public import StackMHS.Hodge.EtaleGroupoid
+public import StackMHS.Duality.GermSumComposition
+public import StackMHS.Boundary.AtlasGermDuality
+public import StackMHS.Boundary.AtlasTate
+public import StackMHS.Boundary.AtlasGermNaturality
+public import StackMHS.Boundary.AtlasTestComplement
+public import StackMHS.Boundary.AtlasTestDetection
+public import StackMHS.Geometry.OrbitGood
+public import StackMHS.Geometry.OrbitTest
 
 /-!
 # StackMHS

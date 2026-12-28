@@ -166,14 +166,19 @@ theorem supported_d {k : ℕ} (x : (total P X n).E a) (hx : Supported P X x k)
     rw [val_d_next, hx i.castSucc q (by simpa using hj), hx i.succ (q-1) (by omega),
       map_zero, map_zero, smul_zero, add_zero]
 
+/-- Exactness in positive horizontal degrees, with no assumption at the vertices. -/
+def PositiveRows : Prop :=
+  ∀ (j : ℕ) (q : ℤ) (x : (column P X (j+1)).E q),
+    (horizontal P X (j+1)).f q x = 0 → ∃ y, (horizontal P X j).f q y = x
+
 /-- Remove the top component using exactness of that horizontal row. -/
-theorem reduce_step (hr : RowExact P X) (k : ℕ) (hk : k + 1 < n)
+theorem reduce_step_positive (hr : PositiveRows P X) (k : ℕ) (hk : k + 1 < n)
     (x : (total P X n).E a) (hx : Supported P X x (k+1))
     (hd : Supported P X ((total P X n).d rfl x) 0) :
     ∃ y, Supported P X (x - (total P X n).d (sub_add_cancel a 1) y) k := by
   let i : Fin n := ⟨k, by omega⟩
   let q := a - ((k : ℤ) + 1)
-  obtain ⟨z, hz⟩ := hr.next k q _ (horizontal_zero P X hk x hx hd q)
+  obtain ⟨z, hz⟩ := hr k q _ (horizontal_zero P X hk x hx hd q)
   have h : (i.castSucc.val : ℤ) + q = a - 1 := by simp [q, i]; omega
   let y := place P X i.castSucc q h z
   have hy : Supported P X y k := supported_place P X i.castSucc q h z
@@ -191,6 +196,12 @@ theorem reduce_step (hr : RowExact P X) (k : ℕ) (hk : k + 1 < n)
     exact hz.symm
   · have hne : (obj n X.left).deg i.succ + r ≠ a := by simp [i]; unfold q at er; omega
     rw [x.supp _ _ hne, ((total P X n).d (sub_add_cancel a 1) y).supp _ _ hne, sub_zero]
+
+theorem reduce_step (hr : RowExact P X) (k : ℕ) (hk : k + 1 < n)
+    (x : (total P X n).E a) (hx : Supported P X x (k+1))
+    (hd : Supported P X ((total P X n).d rfl x) 0) :
+    ∃ y, Supported P X (x - (total P X n).d (sub_add_cancel a 1) y) k :=
+  reduce_step_positive P X hr.next k hk x hx hd
 
 /-- Reduce modulo boundaries to a cochain supported at the augmentation.
 Only the positive horizontal components of the differential must vanish. -/
