@@ -4,7 +4,7 @@ This is the source audit for the [StackMHS roadmap](MHS.md). All upstream paths 
 
 ## Port provenance
 
-[PORTS.tsv](PORTS.tsv) lists each complete file taken directly from the pinned source. It records the upstream path, its SHA-256 digest, the corresponding local file, and whether the body matches byte for byte after rewriting sibling imports. Each header names the commit, original path, license and modifications. For example, `Groups/Hodge/Strict.lean` now imports `StackMHS.Hodge.Deligne.Split`. The original [Apache 2.0 license](../licenses/OpenAI-math-Apache-2.0.txt) is a byte-for-byte copy of upstream `lean/LICENSE`. The inventory covers the 750-module proof closure plus Groups.Hodge.Tensor and Geo.Deligne.{WeightBounds,WeightComparison}. The [geometry tests](../tests/Geometry.lean) check the final proof applications.
+[PORTS.tsv](PORTS.tsv) lists each complete file taken directly from the pinned source. It records the upstream path, its SHA-256 digest, the corresponding local file, and whether the body matches byte for byte after rewriting sibling imports. Each header names the commit, original path, license and modifications. For example, `Groups/Hodge/Strict.lean` now imports `StackMHS.Hodge.Deligne.Split`. The original [Apache 2.0 license](../licenses/OpenAI-math-Apache-2.0.txt) is a byte-for-byte copy of upstream `lean/LICENSE`. The inventory contains 876 complete ports. The three recursive graphs below account for 874 distinct modules. `Geo.Deligne.WeightBounds` and `Geo.Deligne.WeightComparison` supply two further weight results. After import translation 664 bodies match exactly and 212 have local changes. The [geometry](../tests/Geometry.lean), [Poincaré](../tests/Poincare.lean) and [filtered duality](../tests/FilteredDuality.lean) tests check the assembly and application theorems.
 
 To reproduce the inventory, place a checkout of the pinned upstream revision at `.lake/research/openai-math` and run these commands from StackMHS with Python 3.9 or newer. [check_ports.py](../scripts/check_ports.py) also verifies the per-file notices, checks closure under the recorded direct dependencies, and compares the license.
 
@@ -26,7 +26,7 @@ Important changes beyond imports and headers include the new bundled `CategoryTh
 * [LogInputs](../StackMHS/Geometry/LogInputs.lean), [LogComparison](../StackMHS/Geometry/LogComparison.lean), [LogPurity](../StackMHS/Geometry/LogPurity.lean), [Comparison](../StackMHS/Geometry/Comparison.lean) and [Mixed](../StackMHS/Geometry/Mixed.lean) finish the extraction of the 28 applications below. These files preserve the arguments and exact line references. Only modules on the path to the stated geometric results are required. The original file continues to the theory of period fields, which is outside the scope of this library.
 * [MixedLog](../StackMHS/Hodge/Deligne/MixedLog.lean) keeps the original construction and analytic argument. Lean 4.36 exhausted the kernel budget comparing the derived sections of a restricted filtered theory with evaluation of its hypercohomology on a diagram. We first compare dependent pairs of coefficient systems and inclusions, then use heterogeneous equality for the natural transformations. We compare the two unit maps on plot spaces before reindexing them over good pairs. This preserves the public statement and removes the need for an enlarged heartbeat budget.
 
-## Two dependency graphs
+## The geometric comparison and its import graph
 
 The [upstream assembly](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Proofs/GeometricPeriodFields.lean#L887-L891) constructs `Geo.Mixed.assembled` from `Geo.HodgeComparison.assembled` and `Analytic.LogPurity.assembled`. The table follows just the transitive applications of `.assembled` in this proof. It lists 28 results in prerequisite order and links to the 24 distinct implementation modules. All names here omit `OAI.NumberTheory.Transcendence.` and the suffix `.assembled`. The implementing theorem is the result name followed by `.assemblyStep`, except for `Effective.DNF.assemblyStepQE` and `SnPair.assemblyStepResidue`. A dash means no further assembled input in the recipe. Each implementation may depend on extensive imported proofs.
 
@@ -97,3 +97,29 @@ cmp docs/OpenAI-imports.tsv .lake/research/replayed.tsv
 ```
 
 For a new port, trace its own closure, check existing mathlib and local declarations, take the exact upstream files, change local imports and document every deviation. Keep the OpenAI namespace consistent. Importing a second copy of declarations from the original project would create collisions. Check statements and typeclass arguments separately from axiom audits. In particular, a compiled lemma using `[Cell.HBFinite]` or `[Geo.Mixed]` leaves those geometric theorems outstanding.
+
+## Poincaré duality and its Hodge compatibility
+
+The [rational import graph](Poincare-imports.tsv) has 188 modules and 336 internal edges. At the preceding StackMHS revision `263abc6`, 130 of these modules were available and 58 were new. [Assembly](../StackMHS/Duality/Assembly.lean) extracts [lines 830–848](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Proofs/GeometricPeriodFields.lean#L830-L848). The steps establish purity, trace purity, products with supports and Poincaré duality. The last proposition supplies the preceding ones as parent instances. [CompactPair](../StackMHS/Geometry/PD/CompactPair.lean) analytifies the open and closed complement of a proper pair. [Poincare](../StackMHS/Duality/Poincare.lean) applies `CompactPair.isInverse`, `TensorProduct.IsInverse.isPerfPair` and `CompactPair.dualPair_relPullH` directly. The rational argument uses no Hodge property of the pairing.
+
+The [additional import graph for the filtered pairing](PoincareMHS-imports.tsv) has 433 modules and 928 internal edges. It overlaps the previous ports in 368 files, including `Groups.Hodge.Tensor`. The 65 new files include the following inputs.
+
+* [Kunneth](../StackMHS/Duality/Kunneth.lean) extracts [lines 850–853](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Proofs/GeometricPeriodFields.lean#L850-L853). The proof uses the assembled Betti regularity theorem. [MixedCross](../StackMHS/Hodge/Deligne/MixedCross.lean) proves compatibility of the cross product with W, F and its conjugate.
+* [GraphClass](../StackMHS/Geometry/PD/GraphClass.lean) computes the character of the diagonal via its lift to the graph support and the Thom class. [DualB](../StackMHS/Geometry/PD/DualB.lean) passes from that eigenvalue to the pairing and proves compatibility with extension of scalars. These are the two inputs used in [SupportGauge.dualPairB_actB](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Geo/PD/SupportGauge.lean#L39-L42). Applying them directly avoids the larger `Geo.PD.Perfect` import.
+* [DeligneGauge](../StackMHS/Duality/DeligneGauge.lean) adapts the splitting action of `Groups/Hodge/Action.lean` and the passage to complexifications in `Deep/Leading/Strengthening.lean`. [Character](../StackMHS/Duality/Character.lean) adapts the one-dimensional argument in `MixedTate/AV/XWeight.lean` for the type of H¹ of the multiplicative group. These are partial adaptations. [Orthogonality](../StackMHS/Duality/Orthogonality.lean), [CellPairing](../StackMHS/Duality/CellPairing.lean) and [Filtered](../StackMHS/Duality/Filtered.lean) connect these results to the rational filtrations and the compact-support object of StackMHS.
+
+Lean 4.36 changes include explicit imports for continuous linear product equivalences and flatness, set membership in `Normal`, a set comprehension in `Zone`, a shorter simplification in `ZonePurity` and renamed free group, continuity and exponential lemmas. As in the comparison port, modules before assembly may carry explicit instance hypotheses.
+
+Replay both graphs in prerequisite order from the pinned source.
+
+```sh
+root=.lake/research/openai-math/lean
+lean --run scripts/OpenAIImports.lean "$root" \
+  Geo.Betti.PD Geo.Betti.ZonePD Geo.Betti.ZonePurity Geo.Betti.ZoneSupport \
+  Geo.Betti.ZoneTrace Geo.PD.CompactPair > .lake/research/poincare.tsv
+cmp docs/Poincare-imports.tsv .lake/research/poincare.tsv
+lean --run scripts/OpenAIImports.lean "$root" \
+  Geo.PD.GraphClass Geo.Betti.KunBProof Geo.Deligne.MixedCross \
+  > .lake/research/poincare-mhs.tsv
+cmp docs/PoincareMHS-imports.tsv .lake/research/poincare-mhs.tsv
+```

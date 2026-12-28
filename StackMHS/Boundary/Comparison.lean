@@ -8,6 +8,8 @@ public import StackMHS.Boundary.UnionRanks
 public import StackMHS.Boundary.ClosedWeights
 public import StackMHS.Boundary.ActionNerve
 public import StackMHS.Boundary.PresentationComparison
+public import StackMHS.Boundary.Poincare
+public import StackMHS.Boundary.FilteredPoincare
 public import StackMHS.Boundary.RelativeLocalization
 public import StackMHS.Boundary.RelativeGroupoid
 public import StackMHS.Boundary.RelativeGroupoidForget

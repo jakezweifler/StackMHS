@@ -39,11 +39,27 @@ uses ordinary pullback between the ambient and boundary stacks. Its
 [weight formulas](StackMHS/Boundary/RelativeQuotientWeights.lean) compute
 the highest compactly supported grade as the kernel on ordinary grades.
 
-For compatible actions on a smooth
-quasi-projective compactification with a finite closed boundary cover with
-smooth intersections, equivariant perfect duality on the scheme implies the
-surjection onto homology of the signed orbit complex. Its kernel is the
-penultimate weight. The geometric duality input remains open.
+For smooth compactifiable schemes of pure dimension $d$, the trace of cup
+product gives [rational Poincaré duality](StackMHS/Duality/Poincare.lean)
+and an [isomorphism of mixed Hodge structures](StackMHS/Duality/Filtered.lean)
+$H^r(U) \cong H_c^{2d-r}(U)^\vee(-d)$. The pairing is independent of the
+compactification and invariant under scheme automorphisms.
+
+For a finite group $G$ acting on such a scheme, assume a compatible smooth
+quasi-projective compactification and a finite equivariant closed cover
+of its boundary with smooth intersections. For $k \geq -1$ the
+[quotient stack comparison](StackMHS/Boundary/StackPoincare.lean) gives
+
+$$
+H^{2d-k-1}([U/G];\mathbb Q) \twoheadrightarrow
+\widetilde H_k(B/G;\mathbb Q).
+$$
+
+Here $B/G$ uses the signed chains of ordered strata modulo the group action,
+augmented over the orbits of the ambient components. The
+[kernel is $W_{2d-1}$](StackMHS/Boundary/StackFilteredPoincare.lean) and
+the induced map on $\operatorname{gr}^{W}_{2d}$ is an isomorphism.
+These theorems require no supplied pairing.
 
 The [mathematical roadmap](docs/MHS.md) lists the proved results, their
 hypotheses and the remaining work. The [upstream source index](docs/OpenAI.md)
@@ -51,9 +67,10 @@ traces the geometric comparison proof. See the [Lean tests](tests) for
 examples, theorem signatures and axiom checks.
 
 Comparison with an independent theory of stack Betti cohomology, compact
-supports for general stacks and the boundary comparison below remain open.
+supports for general stacks and the boundary comparison for arbitrary
+normal crossings remain open.
 
-## Boundary comparison goal
+## General boundary comparison goal
 
 Let $U$ be a smooth connected separated complex Deligne–Mumford stack of pure
 dimension $d$ with a smooth proper compactification $X$ and normal crossings
@@ -79,7 +96,7 @@ a cell with $p$ branches has dimension $p-1$.
 | [Geometry](StackMHS/Geometry) | Algebraic and analytic inputs for the comparison theorems |
 | [Descent](StackMHS/Descent) | Étale atlases, Čech nerves and independence of presentation |
 | [Hodge](StackMHS/Hodge) | Filtered linear algebra, mixed Hodge structures on stack cohomology and purity |
-| [Duality](StackMHS/Duality) | Planned geometric trace and perfect pairing in complementary degrees |
+| [Duality](StackMHS/Duality) | Scheme Poincaré duality, functoriality under isomorphisms and the Tate-valued pairing |
 | [Boundary](StackMHS/Boundary) | Ordered branches, sign action and augmented cochains |
 | [Weights](StackMHS/Weights) | Resolution of extension by zero, weight spectral sequence and weight-zero injection |
 

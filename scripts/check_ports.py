@@ -56,14 +56,24 @@ def main():
         names[name] = module(path)
         ports[source] = path, body
     require(ports, "No source ports found. Run at the root of StackMHS.")
-    graph = {}
-    for row in Path("docs/OpenAI-imports.tsv").read_text().splitlines()[1:]:
-        name, deps = row.split("\t")
-        graph[name] = deps.split()
     subset = {s.removeprefix(PREFIX) for s in names}
-    for name in sorted(subset.intersection(graph)):
-        missing = (set(graph[name]) & graph.keys()) - subset
-        require(not missing, f"Unported imports of {name}: {sorted(missing)}")
+    graph = {}
+    coverage = []
+    for label in ("OpenAI", "Poincare", "PoincareMHS"):
+        rows = Path(f"docs/{label}-imports.tsv").read_text().splitlines()[1:]
+        dependencies = {}
+        for row in rows:
+            name, deps = row.split("\t")
+            require(name not in dependencies, f"Duplicate {name} in {label} graph")
+            require(name not in graph or deps == graph[name], f"Imports disagree for {name}")
+            for dep in deps.split():
+                if not dep.startswith(("Mathlib.", "Lean.")):
+                    require(dep in dependencies, f"Missing prerequisite {dep} of {name} in {label}")
+            dependencies[name] = deps
+        missing = dependencies.keys() - subset
+        require(not missing, f"Unported modules in {label} graph: {sorted(missing)}")
+        graph.update(dependencies)
+        coverage.append(f"{label} graph {len(dependencies)}")
     counts = Counter()
     print("upstream\tsha256\tlocal\tbody_after_import_rewrite")
     for source, (path, body) in sorted(ports.items()):
@@ -74,8 +84,8 @@ def main():
         counts[kind] += 1
         print("lean" / source, sha256(original).hexdigest(), path, kind, sep="\t")
     print(f"{len(ports)} full ports, {counts['identical']} identical bodies after imports, "
-          f"{counts['modified']} modified, {len(subset.intersection(graph))}/{len(graph)} "
-          "in the geometric proof graph", file=sys.stderr)
+          f"{counts['modified']} modified, {', '.join(coverage)}, "
+          f"{len(graph)} in their union", file=sys.stderr)
 
 
 if __name__ == "__main__":

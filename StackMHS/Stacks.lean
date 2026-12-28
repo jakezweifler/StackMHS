@@ -13,6 +13,8 @@ public import StackMHS.Weights.FiniteTransferGroupoid
 public import StackMHS.Geometry.ActionSource
 public import StackMHS.Hodge.Classifying
 public import StackMHS.Boundary.StackComparison
+public import StackMHS.Boundary.StackPoincare
+public import StackMHS.Boundary.StackFilteredPoincare
 public import StackMHS.Hodge.QuotientSupports
 public import StackMHS.Hodge.QuotientInterior
 public import StackMHS.Hodge.StackPull
