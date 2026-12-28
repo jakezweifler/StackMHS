@@ -8,6 +8,7 @@ public import StackMHS.Weights.ProjectiveDetection
 public import StackMHS.Hodge.StackFunctor
 public import StackMHS.Geometry.FiniteTypeAtlas
 public import StackMHS.Hodge.DMStack
+public import StackMHS.Hodge.DMWeightZero
 public import StackMHS.Betti.FiniteTransferNerve
 public import StackMHS.Weights.FiniteTransferGroupoid
 public import StackMHS.Geometry.ActionSource
@@ -21,6 +22,12 @@ public import StackMHS.Hodge.StackPull
 public import StackMHS.Hodge.QuotientNatural
 public import StackMHS.Hodge.ChangeGroup
 public import StackMHS.Boundary.RelativeQuotientWeights
+public import StackMHS.Boundary.AtlasInteriorRelative
+public import StackMHS.Boundary.AtlasEtaleStack
+public import StackMHS.Boundary.AtlasActionStack
+public import StackMHS.Boundary.AtlasStrataStack
+public import StackMHS.Boundary.AtlasStrataFirst
+public import StackMHS.Boundary.AtlasStrataZero
 public import StackMHS.Geometry.QuotientFunctor
 
 /-!
