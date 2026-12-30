@@ -1,3 +1,9 @@
+/-
+For the diagonal lift in repeatOpen_leg compare Scheme.Hom.agreeLocus_ι_comp in
+AxiomMath/Stacks, StacksFrontier/AlgebraicGeometry/FundamentalGroup/GaloisCoverSheets.lean.
+Revision ea58435651f8d008abd1b5ec5e534e75a56957bb, Apache License 2.0.
+Here the two maps are the projections selecting an ordered pair of branches.
+-/
 module
 
 public import StackMHS.Boundary.Ordered

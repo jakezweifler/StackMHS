@@ -1,3 +1,9 @@
+/-
+The complement argument in relPullH_point adapts OpenAI, openai/math, Apache License 2.0.
+Revision 25d68c071b4859f800ddbe07a3d51f37830104d2.
+Source lean/OAI/NumberTheory/Transcendence/Geo/Betti/Trace.lean, CompactPair.relPullH_point.
+Here the pullback sums over a finite fibre in place of a single point.
+-/
 module
 
 public import StackMHS.Duality.Assembly

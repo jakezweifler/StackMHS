@@ -1,6 +1,6 @@
 # OpenAI source and dependency index
 
-This is the source audit for the [StackMHS roadmap](MHS.md). All upstream paths below use [openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence). The project there uses Lean 4.34.1, mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` and `autoImplicit := false`. Local builds use the existing StackMHS toolchain and manifest. The upstream Lake project is not a dependency.
+This is the source audit for the [StackMHS roadmap](MHS.md). All OpenAI source paths below use [openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence). The project there uses Lean 4.34.1, mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` and `autoImplicit := false`. Local builds use the existing StackMHS toolchain and manifest. The upstream Lake project is not a dependency.
 
 ## Port provenance
 
@@ -16,6 +16,23 @@ cmp docs/PORTS.tsv .lake/research/ports.tsv
 The large Stacks quotient API also defines `CategoryTheory.MorphismProperty.prod_map_mem` and `AlgebraicGeometry.exists_isClosedImmersion_affineSpace`. In [Proj/Projective](../StackMHS/Geometry/Proj/Projective.lean) we renamed the ported lemmas to `prod_map_mem_of_baseChange` and `exists_isClosedImmersion_affineSpace_of_locallyOfFiniteType`. The proofs are unchanged. The corresponding names in [VeryAmple](../StackMHS/Geometry/Proj/VeryAmple.lean) and [Resolution/Main](../StackMHS/Geometry/Resolution/Main.lean) were updated. The presentation atlas imports also define `CategoryTheory.IsPullback.of_prod_snd_with_id` in Stacks' Representable.Bootstrap.Stability. The port adds the suffix `_of_finiteLimits` to this helper and its one use in the same module, preserving the proof. The imports for separated DM stacks add `AlgebraicGeometry.Scheme.Hom.appLE_congr_hom` from Stacks' Pushout.FlatSectionsDescent. The local [AppLE](../StackMHS/Geometry/Proj/AppLE.lean) helper and the use in [Chart](../StackMHS/Geometry/Proj/Chart.lean) now use the suffix `_eq`, with both proofs retained. These changes allow the comparison theorem and the pinned quotient API to be imported together.
 
 Important changes beyond imports and headers include the new bundled `CategoryTheory.End`, the rename to `FreeAddCommGroup`, the new mathlib polynomial representation, and discrimination-tree changes in real quantifier elimination. Assumptions such as `[AnRegular]` are supplied by separately compiled proofs. In the modules that precede these proofs, file-local linter settings allow these explicit conditional theorems. See each header for the exact changes.
+
+### Partial reuse by file
+
+The [876 complete ports](PORTS.tsv) are counted separately. The files below
+credit specific extracts, proofs or methods in their headers. Some follow
+an argument with different definitions and proofs. The list excludes
+ordinary imports and applications of library theorems.
+
+| Source and use | Local files |
+| --- | --- |
+| OpenAI · proof steps from `GeometricPeriodFields.lean` | [Betti/Excision](../StackMHS/Betti/Excision.lean), [Betti/Finiteness](../StackMHS/Betti/Finiteness.lean), [Betti/SheafComparison](../StackMHS/Betti/SheafComparison.lean), [Duality/Assembly](../StackMHS/Duality/Assembly.lean), [Duality/Kunneth](../StackMHS/Duality/Kunneth.lean), [Geometry/AnalyticInputs](../StackMHS/Geometry/AnalyticInputs.lean), [Geometry/Compactification](../StackMHS/Geometry/Compactification.lean), [Geometry/Comparison](../StackMHS/Geometry/Comparison.lean), [Geometry/LogComparison](../StackMHS/Geometry/LogComparison.lean), [Geometry/LogInputs](../StackMHS/Geometry/LogInputs.lean), [Geometry/LogPurity](../StackMHS/Geometry/LogPurity.lean), [Geometry/Mixed](../StackMHS/Geometry/Mixed.lean) |
+| OpenAI · other partial adaptations | [Duality/Character](../StackMHS/Duality/Character.lean), [Duality/DeligneGauge](../StackMHS/Duality/DeligneGauge.lean), [Hodge/Biproduct](../StackMHS/Hodge/Biproduct.lean), [Hodge/Dual](../StackMHS/Hodge/Dual.lean), [Hodge/Subquotient](../StackMHS/Hodge/Subquotient.lean), [Weights/ProjectiveChart](../StackMHS/Weights/ProjectiveChart.lean) |
+| OpenAI · adapted arguments and methods | [Descent/LocalSections](../StackMHS/Descent/LocalSections.lean), [Descent/Truncation](../StackMHS/Descent/Truncation.lean), [Duality/EtaleTracePoints](../StackMHS/Duality/EtaleTracePoints.lean), [Duality/OpenPDPoint](../StackMHS/Duality/OpenPDPoint.lean), [Duality/OpenPDZones](../StackMHS/Duality/OpenPDZones.lean), [Hodge/BettiComparison](../StackMHS/Hodge/BettiComparison.lean), [Hodge/Tensor](../StackMHS/Hodge/Tensor.lean), [Weights/SpectralObjectCellSimplicialPiece](../StackMHS/Weights/SpectralObjectCellSimplicialPiece.lean) |
+| AxiomMath/Stacks · adapted arguments | [Descent/EtaleAtlasRelation](../StackMHS/Descent/EtaleAtlasRelation.lean), [Geometry/EtaleAtlasShrink](../StackMHS/Geometry/EtaleAtlasShrink.lean), [Geometry/ProperOrbitDiagonal](../StackMHS/Geometry/ProperOrbitDiagonal.lean), [Geometry/ProperOrbitProjection](../StackMHS/Geometry/ProperOrbitProjection.lean), [Geometry/ProperOrbitQuotient](../StackMHS/Geometry/ProperOrbitQuotient.lean) |
+| AxiomMath/Stacks · related diagonal proof for comparison | [Boundary/OrderedRepeatsLocus](../StackMHS/Boundary/OrderedRepeatsLocus.lean) |
+| mathlib · equalizer argument | [Geometry/Compactified](../StackMHS/Geometry/Compactified.lean) |
+| Earlier work in `jakezweifler/moduli-of-curves` · boundary constructions | [Boundary/NormalCrossings](../StackMHS/Boundary/NormalCrossings.lean), [Boundary/Ordered](../StackMHS/Boundary/Ordered.lean) |
 
 ### Adaptations and proof extracts
 

@@ -1,3 +1,9 @@
+/-
+The chart argument in good_open adapts OpenAI, openai/math, Apache License 2.0.
+Revision 25d68c071b4859f800ddbe07a3d51f37830104d2.
+Source lean/OAI/NumberTheory/Transcendence/Geo/Betti/ZoneTrace.lean, lines 257–273.
+Use rational coefficients and allow any open subset of the image.
+-/
 module
 
 public import StackMHS.Duality.OpenPDCompactTrace

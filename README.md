@@ -166,7 +166,16 @@ lake env bash -c 'for test in tests/*.lean; do lean "$test" || exit 1; done'
 
 ## Upstream code
 
-Individual ports retain their source paths and changes. The original OpenAI
-Lean files are covered by the [Apache 2.0 license](licenses/OpenAI-math-Apache-2.0.txt).
-Adaptations from mathlib retain the [mathlib license](licenses/mathlib-Apache-2.0.txt).
-The library uses the project's pinned Lean and mathlib versions throughout.
+The Betti, Geometry and Hodge directories include ports from
+[OpenAI’s Lean formalization](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence).
+The [file inventory](docs/PORTS.tsv) maps all 876 complete ports to their originals.
+The [index of partial adaptations](docs/OpenAI.md#partial-reuse-by-file) lists
+26 other files that credit OpenAI proof steps or methods, along with work
+adapted from other sources.
+
+Lake supplies [mathlib](https://github.com/leanprover-community/mathlib4)
+and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks). Individual files
+credit adapted arguments, including the [equalizer proof](StackMHS/Geometry/Compactified.lean)
+and [étale atlas construction](StackMHS/Descent/EtaleAtlasRelation.lean).
+The Apache 2.0 license texts for [OpenAI and Stacks](licenses/OpenAI-math-Apache-2.0.txt)
+and [mathlib](licenses/mathlib-Apache-2.0.txt) are included.
