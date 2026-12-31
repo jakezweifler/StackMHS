@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Please cite StackMHS at the revision you used. See docs/OpenAI.md for upstream code and attribution."
+title: "StackMHS: Mixed Hodge structures on complex Deligne–Mumford stacks in Lean"
+type: software
+authors:
+  - family-names: Zweifler
+    given-names: Jacob
+repository-code: "https://github.com/jakezweifler/StackMHS"
+license: Apache-2.0
+keywords:
+  - Lean
+  - formalized mathematics
+  - mixed Hodge structures
+  - algebraic stacks
+  - cohomology
+references:
+  - type: software
+    title: "OpenAI math, Lean formalizations of transcendence and Hodge theory"
+    authors:
+      - name: OpenAI
+    repository-code: "https://github.com/openai/math"
+    commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+  - type: software
+    title: "OpenAI math, Lean formalization of singular cohomology"
+    authors:
+      - name: OpenAI
+    repository-code: "https://github.com/openai/math"
+    commit: 0364b3e06d1c3b91010358658966a9ae79491f15
+  - type: software
+    title: "Mathlib"
+    authors:
+      - name: The mathlib Community
+    repository-code: "https://github.com/leanprover-community/mathlib4"
+    commit: 6c9a0a07bbbce9b0205b16c83a17b8458f4bcdf9
+  - type: software
+    title: "Stacks"
+    authors:
+      - name: AxiomMath
+    repository-code: "https://github.com/AxiomMath/Stacks"
+    commit: ea58435651f8d008abd1b5ec5e534e75a56957bb

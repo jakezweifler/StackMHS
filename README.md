@@ -1,6 +1,53 @@
 # StackMHS
 
-Mixed Hodge theory for complex Deligne–Mumford stacks in Lean 4.
+StackMHS constructs functorial rational mixed Hodge structures on the ordinary
+cohomology of separated finite-type Deligne–Mumford stacks over ℂ. It also
+proves Poincaré duality and the top-weight boundary comparison for a smooth
+proper normal crossings pair with a specified atlas.
+
+Start with [Main.lean](StackMHS/Main.lean) for the statements and
+[tests/Main.lean](tests/Main.lean) for a worked application. See the
+[build instructions](#build) and [mathematical roadmap](docs/MHS.md).
+
+**Source credit.** StackMHS includes [876 complete file ports](docs/PORTS.tsv)
+from [OpenAI’s Lean formalizations](https://github.com/openai/math) and
+30 additional files that adapt OpenAI code or arguments. The
+[source index](docs/OpenAI.md) identifies the two upstream revisions,
+the local changes and the comparison proofs developed here.
+
+## Which cohomology?
+
+* For a space `X : TopCat`, [`HsingQ X n`](StackMHS/Betti/Classical/Basic.lean)
+  uses mathlib’s `TopCat.toSSet` and rational cochains. It is defined in
+  every natural degree, without any finiteness assumption on the space.
+  [`Singular.cohomEquiv_natural`](StackMHS/Betti/Classical/Naturality.lean)
+  identifies this functor on small spaces with the ported Betti complex
+  and proves that the two pullbacks agree.
+* For schemes, [`Betti.classicalMHS`](StackMHS/Hodge/Classical.lean) puts the
+  filtrations directly on `HsingQ` of the complex points. The
+  [constant-sheaf comparison](StackMHS/Betti/Classical/Sheaf.lean) uses
+  derived sections on the **topological space** of complex points.
+* For stacks, [`DMStack.ofStack`](StackMHS/Hodge/DMStack.lean) takes a
+  separated finite-type Deligne–Mumford stack defined in AxiomMath/Stacks.
+  The library constructs a presentation and uses the simplicial scheme
+  of composable arrows in that presentation. Changing presentations
+  gives a canonical isomorphism. For a scheme this agrees naturally with
+  the classical singular functor. For the open part of a suitable pair,
+  [`NCAtlas.orbitCohomology`](StackMHS/Boundary/AtlasOrbit.lean) compares the
+  result with ordinary singular cohomology of a concrete topological space.
+
+```lean
+import StackMHS.Main
+
+#check StackMHS.HsingQ
+#check StackMHS.Singular.fiberSheafEquiv
+#check StackMHS.Betti.classicalMHS
+#check StackMHS.Main.stackWeights
+#check StackMHS.Main.openComparison
+#check StackMHS.Main.topWeight
+```
+
+## Scope of the library
 
 The library proves strictness for rational mixed Hodge morphisms and short
 exactness of weight steps, graded pieces and Hodge steps. It includes
@@ -98,10 +145,17 @@ with the Tate structure of type $(d,d)$. For disconnected $X$, the
 augmentation has one generator per ambient component. For connected $X$,
 this is the usual reduced homology, including degree $-1$.
 
-These results use the specified compactified pair.
-Comparisons under changes of compactification and of geometric boundary
-atlas, intrinsic compact supports for general stacks and comparison with an
-independent construction of stack Betti cohomology remain open.
+For $i\geq 0$, [OrbitWeights](StackMHS/Boundary/OrbitWeights.lean) also
+gives the quotient on $H^i_{\mathrm{sing}}(|U|;\mathbb Q)$. Here $|U|$ is
+the orbit space of the complex points of the open groupoid, with the
+quotient topology. The proof transports the filtrations along the orbit
+comparison. It requires no properness of the individual charts.
+
+These results use the specified compactified pair. Independence of the
+geometric boundary and trace under a change of atlas or compactification
+remains open. The library does not yet give intrinsic compact supports
+for general stacks or a comparison with an independently constructed
+classifying space for every DM stack.
 
 ### Using the boundary theorems in Lean
 
@@ -111,6 +165,9 @@ shows the complete inputs and obtains a preimage of any boundary class.
 
 | Result | Lean expression |
 | --- | --- |
+| Singular-to-stack equivalence | `A.orbitCohomology hS hp n` |
+| Singular cohomology quotient | `A.orbitBoundary_surjective hS hp hd k hk hi` |
+| Kernel on singular cohomology | `A.orbitBoundary_ker hS hp hd k hk hi` |
 | Rational boundary map | `A.stackBoundary hS hp hd k hk hi` |
 | Surjectivity | `A.stackBoundary_surjective hS hp hd k hk hi` |
 | Kernel $W_{2d-1}$ | `A.stackBoundary_ker hS hp hd k hk hi` |
@@ -123,7 +180,8 @@ the base by `hS`, and `hp` is properness of the structure morphism of
 `A.ambientStack hS`. Supply smoothness of the object scheme and `IsSFT`
 for both schemes as instances. The proof `hd` says the relative dimension
 of the object scheme is `d` everywhere. Use `hk : -1 ≤ k` and
-`hi : i + k + 1 = 2 * (d : ℤ)`. For a fixed `k`, one can write
+`hi : i + k + 1 = 2 * (d : ℤ)`. For singular cohomology set `i = (n : ℤ)`
+with `n : ℕ`. For a fixed `k`, one can write
 `A.stackBoundary_topIso hS hp hd (i := 2 * (d : ℤ) - k - 1) k hk (by omega)`.
 
 The [hypothesis audit](docs/MHS.md#hypotheses-of-the-stack-theorems)
@@ -140,6 +198,9 @@ explains the bundled data, the maps and their scope.
 | [Duality](StackMHS/Duality) | Scheme Poincaré duality, descent of cochain germs and integration on étale groupoids |
 | [Boundary](StackMHS/Boundary) | Ordered branches, signed resolution, stack duality and top weight |
 | [Weights](StackMHS/Weights) | Resolution of extension by zero, weight spectral sequence and weight-zero injection |
+| [tests](tests) | Lean examples, signature checks and axiom audits |
+| [scripts](scripts) | Dependency inspection and source attribution checks |
+| [docs](docs) | Proof guide, references and port inventories |
 
 Import `StackMHS.Stacks` for the fppf quotient-stack statements.
 The [duality tests](tests/AtlasGermStack.lean) and [top-weight tests](tests/AtlasGermTate.lean)
@@ -147,35 +208,44 @@ show the hypotheses and indexing. Curves and graph complexes stay downstream.
 
 ## Build
 
-The toolchain is Lean 4.36.0. The [Lake manifest](lake-manifest.json)
-pins the mathlib and AxiomMath/Stacks revisions.
+The project uses Lean 4.36.0. The [Lake manifest](lake-manifest.json) pins
+mathlib and AxiomMath/Stacks. From the repository root, build the public
+overview and run the example.
 
 ```sh
-lake build StackMHS
+lake build StackMHS.Main
+lake env lean tests/Main.lean
 ```
 
-For the linear library alone, use `lake build StackMHS.Hodge.Basic`.
-Import `StackMHS` for the integrated library. Build the additional quotient
-stack interface before running the tests, which exercise both entry points
-and include checks of hypotheses and axiom reports.
+The full dependency graph is large. For the linear library alone, use
+`lake build StackMHS.Hodge.Basic`. The core import is `StackMHS`, and
+`StackMHS.Stacks` adds the algebraic stack and orbit-space results.
+To run every regression test after building the overview, use
 
 ```sh
-lake build StackMHS.Stacks
 lake env bash -c 'for test in tests/*.lean; do lean "$test" || exit 1; done'
 ```
 
-## Upstream code
+## Sources, license and citation
 
-The Betti, Geometry and Hodge directories include ports from
-[OpenAI’s Lean formalization](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence).
-The [file inventory](docs/PORTS.tsv) maps all 876 complete ports to their originals.
-The [index of partial adaptations](docs/OpenAI.md#partial-reuse-by-file) lists
-26 other files that credit OpenAI proof steps or methods, along with work
-adapted from other sources.
+The [full port inventory](docs/PORTS.tsv) maps 876 modules to
+[openai/math at 25d68c0](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence).
+After translating imports, 664 bodies match exactly and 212 include local
+changes. The [partial adaptations](docs/OpenAI.md#partial-reuse-by-file)
+include 26 further files using that revision. The
+[singular cochain sources](docs/OpenAI.md#classical-singular-cohomology)
+come from [openai/math at 0364b3e](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/AlgebraicTopology/Cohomology/Singular).
+The four adapted files are listed there separately from the proofs comparing
+these two constructions.
 
 Lake supplies [mathlib](https://github.com/leanprover-community/mathlib4)
-and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks). Individual files
-credit adapted arguments, including the [equalizer proof](StackMHS/Geometry/Compactified.lean)
-and [étale atlas construction](StackMHS/Descent/EtaleAtlasRelation.lean).
-The Apache 2.0 license texts for [OpenAI and Stacks](licenses/OpenAI-math-Apache-2.0.txt)
-and [mathlib](licenses/mathlib-Apache-2.0.txt) are included.
+and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks). The source
+index also credits specific arguments adapted from them and earlier work
+in the moduli-of-curves project. Mathematical sources appear in the
+[reference guide](docs/MHS.md#references-and-checkpoints-for-comparison).
+
+StackMHS is distributed under [Apache 2.0](LICENSE). The upstream license
+texts for [OpenAI and Stacks](licenses/OpenAI-math-Apache-2.0.txt) and
+[mathlib](licenses/mathlib-Apache-2.0.txt) are included. When citing the
+library, use [CITATION.cff](CITATION.cff) and identify the commit you used.
+Please also credit the relevant upstream sources when reusing their work.

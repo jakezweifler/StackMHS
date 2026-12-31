@@ -48,6 +48,90 @@ For composable MHS maps f and g, `Hom.weight_exact` requires only `Function.Exac
 * [Pairing](../StackMHS/Hodge/Pairing.lean) and [GradedDual](../StackMHS/Hodge/GradedDual.lean) start with a perfect pairing into ℚ(−d). The induced pairings on complementary graded pieces are perfect. Restriction to W₀ in the second argument gives a surjection from the first space with kernel W_(2d−1). With W₋₁ of the second space zero, this induces a top-weight isomorphism. The [scheme duality theorem](../StackMHS/Duality/Filtered.lean) supplies this pairing geometrically.
 * [Degeneration](../StackMHS/Weights/Degeneration.lean) gives E₂ degeneration from E₁ row purity for actual mathlib spectral sequences, with natural isomorphisms on subsequent pages. [Map](../StackMHS/Weights/Map.lean) applies exact functors including weight grades. Neither result requires convergence.
 
+## Classical cohomology and orbit spaces
+
+The [public statements](../StackMHS/Main.lean) specialize to ℂ. The following
+comparisons describe the underlying groups and the maps that act on them.
+The [source index](OpenAI.md#classical-singular-cohomology) distinguishes
+the two OpenAI developments from their comparison proofs.
+
+### From continuous simplices to the scheme functor
+
+1. [`HsingQ X n`](../StackMHS/Betti/Classical/Basic.lean) is the degree-$n$
+   cohomology object of the unnormalized cochains of `TopCat.toSSet.obj X`.
+   Taking mathlib's chains in the opposite category of modules makes each
+   cochain group a product. The [evaluation theorem](../StackMHS/Betti/Classical/Evaluation.lean)
+   gives all functions on continuous simplices and the alternating face sum.
+   [Pullback](../StackMHS/Betti/Classical/Pullback.lean) acts by postcomposition
+   on each simplex.
+2. [`simplexHomeo_face`](../StackMHS/Betti/Classical/Simplex.lean) matches
+   mathlib's finitely supported barycentric coordinates with the finite
+   functions of the geometric Betti port. [Quotient](../StackMHS/Betti/Classical/Quotient.lean)
+   compares cycles and boundaries, including the zero incoming map at $n=0$.
+   [`equiv_natural`](../StackMHS/Betti/Classical/Classes.lean) evaluates the
+   comparison on representatives using `homologyπ`. Thus
+   [`Singular.cohomEquiv_natural`](../StackMHS/Betti/Classical/Naturality.lean)
+   compares two independently defined pullbacks on every small space. For
+   spaces in a higher universe, `bettiEquiv_natural` uses homeomorphisms with
+   small spaces and a commuting square.
+3. [`Singular.constantSheafEquiv`](../StackMHS/Betti/Classical/Sheaf.lean)
+   identifies the group with the cohomology of derived global sections of
+   the constant rational complex on the topological site for metrizable,
+   strongly locally contractible spaces. For $X$ separated and of finite
+   type over $S$, `fiberSheafEquiv` supplies these hypotheses internally for
+   the fiber of complex points over any $s\in S(\mathbb C)$. The target
+   uses the ported `CxSh` complex of sheaves. This result concerns the
+   analytic topology. It makes no assertion about constant rational
+   coefficients on the algebraic fppf site.
+4. [`Betti.classicalSheaf_single`](../StackMHS/Hodge/Classical.lean)
+   proves agreement with the earlier comparison for the one-term cell.
+   The same module transports the geometric MHS onto `HsingQ` and proves
+   that the actual singular pullback preserves both filtrations.
+   `classicalRepresentableIso` identifies the restriction of the presentation
+   functor to schemes with this functor, naturally in mixed Hodge structures.
+   Use `open scoped StackMHS.Betti` when writing statements involving the
+   finite-dimensionality instance. See [tests/Classical](../tests/Classical.lean).
+
+### From the open orbit space to a stack
+
+For the groupoid of an `NCAtlas` over ℂ, assume the objects and arrows are
+separated and of finite type over ℂ, the objects are smooth, and the ambient
+quotient is proper on the chosen big fppf site. Let $U$ denote the invariant
+open complement and $|U|$ the quotient of the topological object space of
+its groupoid by the arrow relation. For $n\geq 0$ the linear isomorphism
+[`NCAtlas.orbitCohomology`](../StackMHS/Boundary/AtlasOrbit.lean) gives
+$H^n_{\rm sing}(|U|;\mathbb Q)\cong H^n(U;\mathbb Q)$, with `SFTStack.H`
+on the right. This computes cohomology of a specific topological orbit
+space without assuming an algebraic coarse-space construction.
+
+* The [orbit projection](../StackMHS/Betti/Orbit/Pullback.lean) lands in
+  invariant cochains because source and target give the same orbit.
+  [FixedGerms](../StackMHS/Betti/Orbit/FixedGerms.lean) averages local
+  primitives over finite stabilizers. [Patch](../StackMHS/Betti/Orbit/Patch.lean)
+  proves extension of sections using the normalized projection degree by degree.
+* [Linearization](../StackMHS/Betti/Orbit/Linearization.lean) averages local
+  coordinates at a fixed point. [Contraction](../StackMHS/Betti/Orbit/Contraction.lean)
+  descends the equivariant contraction to a quotient, giving
+  [regularity of the orbit space](../StackMHS/Betti/Orbit/OrbitRegular.lean).
+  [LocalToGlobal](../StackMHS/Betti/Orbit/LocalToGlobal.lean) proves a
+  quasi-isomorphism on invariant germs from the corresponding stalk maps.
+* [Interior](../StackMHS/Betti/Orbit/Interior.lean) restricts the normalized
+  cutoff to the open part and proves the required topological properties.
+  Only the ambient stack needs to be proper. The cohomology comparison
+  requires neither a dimension hypothesis nor a supplied proof of descent.
+* With the additional hypothesis that the object scheme has pure relative
+  dimension $d$, [OrbitWeights](../StackMHS/Boundary/OrbitWeights.lean)
+  transports the MHS and the boundary map to singular cohomology. For
+  $k\geq-1$ and $n+k+1=2d$, the map is onto with kernel $W_{2d-1}$.
+  `orbitBoundary_topIso` is the corresponding graded isomorphism in
+  `MHSCat`. [tests/Orbit](../tests/Orbit.lean) includes degree $k=-1$.
+
+The nerve construction follows the standard approach described in
+[B. Davison, *Purity and 2-Calabi–Yau categories*, §2.1.1](https://link.springer.com/article/10.1007/s00222-024-01279-9).
+Compare [K. Behrend, *Cohomology of Stacks*, Proposition 36](https://personal.math.ubc.ca/~behrend/CohSta-1.pdf#page=32)
+for rational cohomology of a topological DM stack and its coarse space.
+The Lean statement uses the geometric hypotheses above.
+
 ## Geometry already available
 
 * [Betti/Basic](../StackMHS/Betti/Basic.lean) imports the cochain model, finite formal complexes, cohomology of complex points, pairs, and their natural maps. The upstream namespace is `OAI.NumberTheory.Transcendence`. The groups `Betti.cohom ℚ X i` and `Betti.relCohom ℚ u i` are calculated by actual complexes. The latter uses the fiber of a pullback. The three `exact_πH_pullH`, `exact_pullH_δH`, `exact_δH_πH` theorems give consecutive stages of the long exact sequence.
@@ -278,7 +362,7 @@ The quotient map is `stackBoundaryMHS`. Forgetting the filtrations and using the
 
 1. **Changes of atlas and compactification.** Ordinary cohomology already has a comparison on SFT models. The fixed-pair theorems above use one geometric boundary complex and one normalized trace. Compare them under geometric changes of presentation and determine functoriality under modifications of the compactification. Existence of such a compactification for arbitrary smooth separated DM stacks is a separate question.
 2. **Stack compact supports.** Extend the relative construction to an intrinsic $H_c$ for general stacks and prove localization, proper pullback and extension by zero. Compare it with relative cohomology of a proper pair. Arbitrary étale pullback can destroy compact support. For compactifiable schemes the pair construction and its comparison under refinements are already available.
-3. **Independent Betti comparison.** Compare the ordinary rational nerve construction with an independent cohomology theory of stacks. Extend the descent results to higher refinements and more general diagonals where necessary.
+3. **General stack Betti comparison.** The [orbit comparison](#from-the-open-orbit-space-to-a-stack) treats open complements in smooth proper normal crossings pairs. Extend beyond this setting and compare with an independent classifying-space construction for arbitrary separated finite-type DM stacks. Compatibility across changes of the orbit presentation needs its own proof.
 4. **Purity and weights.** Prove smooth proper purity and sharper weight bounds for general DM stacks. An étale chart of a proper stack can be nonproper. Full purity of branch stacks and degeneration of the signed spectral sequence remain separate problems. The weight-zero comparison and duality used neither. Compatibility between the finite truncations of that sequence is deferred.
 5. **Further operations.** Extend product formulas and Künneth comparisons for geometric MHS, the functoriality of pairings, and the applications of exact functors to filtered complexes. The complementary-degree Tate-valued pairing proved here does not by itself provide all cup products as Hodge morphisms.
 

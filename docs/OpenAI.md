@@ -1,6 +1,6 @@
 # OpenAI source and dependency index
 
-This is the source audit for the [StackMHS roadmap](MHS.md). All OpenAI source paths below use [openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence). The project there uses Lean 4.34.1, mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` and `autoImplicit := false`. Local builds use the existing StackMHS toolchain and manifest. The upstream Lake project is not a dependency.
+This is the source audit for the [StackMHS roadmap](MHS.md). The full ports and the geometric proof graphs use [openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence). The project there uses Lean 4.34.1, mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` and `autoImplicit := false`. The [classical singular cochains](#classical-singular-cohomology) use a second revision. Both sets of sources are adapted locally to Lean 4.36.0. The upstream Lake project is not a dependency.
 
 ## Port provenance
 
@@ -19,8 +19,10 @@ Important changes beyond imports and headers include the new bundled `CategoryTh
 
 ### Partial reuse by file
 
-The [876 complete ports](PORTS.tsv) are counted separately. The files below
-credit specific extracts, proofs or methods in their headers. Some follow
+The [876 complete ports](PORTS.tsv) are counted separately. The first three
+rows record 26 additional local files using OpenAI's transcendence development.
+Four more use the singular cochain sources below, for 30 partial adaptations
+from OpenAI in total. Each file credits the relevant code, proof or method. Some follow
 an argument with different definitions and proofs. The list excludes
 ordinary imports and applications of library theorems.
 
@@ -29,10 +31,72 @@ ordinary imports and applications of library theorems.
 | OpenAI · proof steps from `GeometricPeriodFields.lean` | [Betti/Excision](../StackMHS/Betti/Excision.lean), [Betti/Finiteness](../StackMHS/Betti/Finiteness.lean), [Betti/SheafComparison](../StackMHS/Betti/SheafComparison.lean), [Duality/Assembly](../StackMHS/Duality/Assembly.lean), [Duality/Kunneth](../StackMHS/Duality/Kunneth.lean), [Geometry/AnalyticInputs](../StackMHS/Geometry/AnalyticInputs.lean), [Geometry/Compactification](../StackMHS/Geometry/Compactification.lean), [Geometry/Comparison](../StackMHS/Geometry/Comparison.lean), [Geometry/LogComparison](../StackMHS/Geometry/LogComparison.lean), [Geometry/LogInputs](../StackMHS/Geometry/LogInputs.lean), [Geometry/LogPurity](../StackMHS/Geometry/LogPurity.lean), [Geometry/Mixed](../StackMHS/Geometry/Mixed.lean) |
 | OpenAI · other partial adaptations | [Duality/Character](../StackMHS/Duality/Character.lean), [Duality/DeligneGauge](../StackMHS/Duality/DeligneGauge.lean), [Hodge/Biproduct](../StackMHS/Hodge/Biproduct.lean), [Hodge/Dual](../StackMHS/Hodge/Dual.lean), [Hodge/Subquotient](../StackMHS/Hodge/Subquotient.lean), [Weights/ProjectiveChart](../StackMHS/Weights/ProjectiveChart.lean) |
 | OpenAI · adapted arguments and methods | [Descent/LocalSections](../StackMHS/Descent/LocalSections.lean), [Descent/Truncation](../StackMHS/Descent/Truncation.lean), [Duality/EtaleTracePoints](../StackMHS/Duality/EtaleTracePoints.lean), [Duality/OpenPDPoint](../StackMHS/Duality/OpenPDPoint.lean), [Duality/OpenPDZones](../StackMHS/Duality/OpenPDZones.lean), [Hodge/BettiComparison](../StackMHS/Hodge/BettiComparison.lean), [Hodge/Tensor](../StackMHS/Hodge/Tensor.lean), [Weights/SpectralObjectCellSimplicialPiece](../StackMHS/Weights/SpectralObjectCellSimplicialPiece.lean) |
+| OpenAI · [classical singular cohomology](#classical-singular-cohomology) | [Basic](../StackMHS/Betti/Classical/Basic.lean), [Evaluation](../StackMHS/Betti/Classical/Evaluation.lean), [Functor](../StackMHS/Betti/Classical/Functor.lean), [Pullback](../StackMHS/Betti/Classical/Pullback.lean) |
 | AxiomMath/Stacks · adapted arguments | [Descent/EtaleAtlasRelation](../StackMHS/Descent/EtaleAtlasRelation.lean), [Geometry/EtaleAtlasShrink](../StackMHS/Geometry/EtaleAtlasShrink.lean), [Geometry/ProperOrbitDiagonal](../StackMHS/Geometry/ProperOrbitDiagonal.lean), [Geometry/ProperOrbitProjection](../StackMHS/Geometry/ProperOrbitProjection.lean), [Geometry/ProperOrbitQuotient](../StackMHS/Geometry/ProperOrbitQuotient.lean) |
 | AxiomMath/Stacks · related diagonal proof for comparison | [Boundary/OrderedRepeatsLocus](../StackMHS/Boundary/OrderedRepeatsLocus.lean) |
 | mathlib · equalizer argument | [Geometry/Compactified](../StackMHS/Geometry/Compactified.lean) |
 | Earlier work in `jakezweifler/moduli-of-curves` · boundary constructions | [Boundary/NormalCrossings](../StackMHS/Boundary/NormalCrossings.lean), [Boundary/Ordered](../StackMHS/Boundary/Ordered.lean) |
+
+### Classical singular cohomology
+
+These four adaptations use [OpenAI, `openai/math`, revision
+`0364b3e06d1c3b91010358658966a9ae79491f15`](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/AlgebraicTopology/Cohomology/Singular).
+Paths in this table are relative to `lean/OAI/AlgebraicTopology/Cohomology/Singular/`.
+The [upstream license](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/LICENSE)
+is identical to the [included Apache 2.0 text](../licenses/OpenAI-math-Apache-2.0.txt).
+
+| Local module in `StackMHS/Betti/Classical/` | Upstream files | Scope of adaptation |
+| --- | --- | --- |
+| [Basic](../StackMHS/Betti/Classical/Basic.lean) | `Basic.lean` | Cochains in the opposite category and their cohomology. Generalized universes and added the rational specialization. |
+| [Evaluation](../StackMHS/Betti/Classical/Evaluation.lean) | `Coefficients.lean`, `Formulas.lean`, `ContinuousFormulas.lean` | Cochains as functions and the face formulas. Combined selected results and generalized universes. |
+| [Functor](../StackMHS/Betti/Classical/Functor.lean) | `Functor.lean` | Pullback functors, identities and composition, with generalized universes. |
+| [Pullback](../StackMHS/Betti/Classical/Pullback.lean) | `Formulas.lean`, `ContinuousFormulas.lean` | Selected the pullback formulas on simplices and continuous maps, with generalized universes. |
+
+With the second checkout in `.lake/research/openai-singular`, the following
+also checks the five source digests and the four adaptation headers. Only
+complete ports are written to the tabular output.
+
+```sh
+python3 scripts/check_ports.py .lake/research/openai-math/lean \
+  --singular-root .lake/research/openai-singular/lean > .lake/research/ports.tsv
+cmp docs/PORTS.tsv .lake/research/ports.tsv
+```
+
+### Local comparison proofs
+
+The comparison of the two singular models and the orbit argument originated
+in the author's [moduli-of-curves](https://github.com/jakezweifler/moduli-of-curves)
+working tree. These sources were local drafts at the time of transfer.
+File headers record the original paths under `Moduli/Nonvanishing/Betti/`
+and the Git blob IDs of those drafts. The IDs identify contents, without
+requiring a published revision of that project.
+
+* `Singular.lean` and `Evaluation.lean` already adapted OpenAI's cochain code.
+  The first two rows above include this work. [Simplex](../StackMHS/Betti/Classical/Simplex.lean),
+  [Quotient](../StackMHS/Betti/Classical/Quotient.lean) and
+  [Comparison](../StackMHS/Betti/Classical/Comparison.lean) compare simplex
+  coordinates, cycle quotients and cohomology. [Classes](../StackMHS/Betti/Classical/Classes.lean)
+  and [Naturality](../StackMHS/Betti/Classical/Naturality.lean) prove that
+  pullbacks correspond. [Sheaf](../StackMHS/Betti/Classical/Sheaf.lean) and
+  [Hodge/Classical](../StackMHS/Hodge/Classical.lean) connect the comparisons
+  to the previously ported sheaf construction and scheme filtrations.
+* [Betti/Orbit/Pullback](../StackMHS/Betti/Orbit/Pullback.lean) adapts
+  `OrbitPullback.lean`. Seven files from `Descent/` retain their filenames in
+  [Betti/Orbit](../StackMHS/Betti/Orbit). They are
+  [Contraction](../StackMHS/Betti/Orbit/Contraction.lean),
+  [FixedGerms](../StackMHS/Betti/Orbit/FixedGerms.lean),
+  [Interior](../StackMHS/Betti/Orbit/Interior.lean),
+  [Linearization](../StackMHS/Betti/Orbit/Linearization.lean),
+  [LocalToGlobal](../StackMHS/Betti/Orbit/LocalToGlobal.lean),
+  [OrbitRegular](../StackMHS/Betti/Orbit/OrbitRegular.lean) and
+  [Patch](../StackMHS/Betti/Orbit/Patch.lean).
+* [AtlasOrbit](../StackMHS/Boundary/AtlasOrbit.lean)
+  combines `StackComparison.lean` and `OrbitDescent.lean`, using the library's
+  interior groupoid and `SFTStack.H` in any stack universe.
+  [OrbitWeights](../StackMHS/Boundary/OrbitWeights.lean) transports the
+  mixed Hodge structure and boundary quotient. See the
+  [proof guide](MHS.md#classical-cohomology-and-orbit-spaces) for the
+  hypotheses and mathematical references.
 
 ### Adaptations and proof extracts
 

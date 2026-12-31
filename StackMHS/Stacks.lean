@@ -32,6 +32,7 @@ public import StackMHS.Geometry.QuotientFunctor
 public import StackMHS.Boundary.AtlasGermStack
 public import StackMHS.Boundary.AtlasGermTop
 public import StackMHS.Boundary.AtlasGermTate
+public import StackMHS.Boundary.OrbitWeights
 
 /-!
 # StackMHS with algebraic stacks on the big fppf site

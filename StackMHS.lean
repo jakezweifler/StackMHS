@@ -22,6 +22,7 @@ public import StackMHS.Boundary.AtlasTestComplement
 public import StackMHS.Boundary.AtlasTestDetection
 public import StackMHS.Geometry.OrbitGood
 public import StackMHS.Geometry.OrbitTest
+public import StackMHS.Hodge.Classical
 
 /-!
 # StackMHS
