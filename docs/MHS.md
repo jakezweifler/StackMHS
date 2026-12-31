@@ -1,6 +1,6 @@
 # Rational mixed Hodge structures on stacks
 
-[Project overview](../README.md) · [Source provenance and upstream proof graph](OpenAI.md) · [Lean tests](../tests)
+[Project overview](../README.md) · [Source provenance and upstream proof graph](OpenAI.md) · [Curve examples](../examples/README.md) · [Lean tests](../tests)
 
 ## Aim and conventions
 
@@ -178,6 +178,14 @@ in rational MHS. The groups refer to the complex fiber. Neither connectedness no
 2. **Independence and naturality.** The trace is invariant under a morphism of pairs inducing a biholomorphism on the open parts. Use `CompactPair.dualPair_relPullH` and `properPull_model` to evaluate both factors on one compactification. Refinements preserve the pairing, so a common refinement proves `poincarePairing_model`. Taking the closure of the graph gives `poincarePairing_pull` for any isomorphism of the opens, including those without a chosen extension. Thus inverse pullback gives simultaneous invariance for the actions on ordinary cohomology and compact supports.
 3. **Hodge types.** Write $I^{p,q}$ for the canonical Deligne summands. For any additive $a:\mathbb Z^2\to\mathbb Z$, [DeligneGauge](../StackMHS/Duality/DeligneGauge.lean) acts by $2^{a(p,q)}$ on $I^{p,q}$. Pullback, suspension, the cross product and the unit respect this action. The [character](../StackMHS/Duality/Character.lean) on $H^1(\mathbb G_m)$ is $2^{a(1,1)}$ because that line has type $(1,1)$. The [graph class](../StackMHS/Geometry/PD/GraphClass.lean) transforms by its $d$-th power, as does the [pairing](../StackMHS/Geometry/PD/DualB.lean) by the inverse-tensor identity. Taking $a$ to be each of the two coordinate projections shows that nonzero pairing requires $p+p'=q+q'=d$.
 4. **Descent.** [Orthogonality](../StackMHS/Duality/Orthogonality.lean) sums the pieces to show vanishing on $W_i\times W_j$ for $i+j<2d$ and on $F^i\times F^j$ for $i+j>d$. [CellPairing](../StackMHS/Duality/CellPairing.lean) uses coefficient change to descend W to the rational spaces and identify F on their complexifications. [Filtered](../StackMHS/Duality/Filtered.lean) transports this morphism to the actual singular and compactly supported groups. The theorems `poincareMHS_curry` and `poincareIso_linear` identify the underlying maps with the rational construction. See the [signature and axiom checks](../tests/FilteredDuality.lean).
+
+### First cohomology of curves
+
+The [worked examples](../examples/README.md) use `Betti.classicalMHS` on the singular cohomology of complex points. They form a separate Lake target and leave the general library independent of curve-specific declarations.
+
+* [PuncturedCurve](../examples/PuncturedCurve.lean) applies the perfect relative pairing in dimension one. It identifies the weight-one grade with the first cohomology of the smooth compactification and the weight-two grade with reduced boundary homology twisted by $-1$. [FinitePair](../examples/FinitePair.lean) computes the contribution of a finite set to each nonnegative weight step in the relative sequence.
+* [Gm](../examples/Gm.lean) proves the open image is the overlap of the two affine charts and identifies the two omitted points. Positive-loop evaluation realizes the isomorphism $H^1(\mathbb G_m) \cong \mathbb Q(-1)$.
+* [NodalCurve](../examples/NodalCurve.lean) uses proper excision for a specified two-branch normalization square. The connected normalization has the same positive grades, and the two branch indicators give opposite generators of the weight-zero line. The numerical example takes $b_1=2$ on the compact normalization and two punctures, giving graded dimensions $(1,2,1)$. The [checks](../tests/CurveExamples.lean) display the hypotheses and axioms.
 
 ### Simplicial and spectral methods
 

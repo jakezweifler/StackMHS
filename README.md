@@ -6,8 +6,9 @@ proves Poincaré duality and the top-weight boundary comparison for a smooth
 proper normal crossings pair with a specified atlas.
 
 Start with [Main.lean](StackMHS/Main.lean) for the statements and
-[tests/Main.lean](tests/Main.lean) for a worked application. See the
-[build instructions](#build) and [mathematical roadmap](docs/MHS.md).
+[the curve examples](examples/README.md) for computations on the
+multiplicative group, punctured smooth curves and a nodal curve. See
+the [build instructions](#build) and [mathematical roadmap](docs/MHS.md).
 
 **Source credit.** StackMHS includes [876 complete file ports](docs/PORTS.tsv)
 from [OpenAI’s Lean formalizations](https://github.com/openai/math) and
@@ -198,29 +199,37 @@ explains the bundled data, the maps and their scope.
 | [Duality](StackMHS/Duality) | Scheme Poincaré duality, descent of cochain germs and integration on étale groupoids |
 | [Boundary](StackMHS/Boundary) | Ordered branches, signed resolution, stack duality and top weight |
 | [Weights](StackMHS/Weights) | Resolution of extension by zero, weight spectral sequence and weight-zero injection |
-| [tests](tests) | Lean examples, signature checks and axiom audits |
+| [examples](examples/README.md) | Worked computations of mixed Hodge structures on curves |
+| [tests](tests) | Applications, signature checks and axiom audits |
 | [scripts](scripts) | Dependency inspection and source attribution checks |
 | [docs](docs) | Proof guide, references and port inventories |
 
 Import `StackMHS.Stacks` for the fppf quotient-stack statements.
 The [duality tests](tests/AtlasGermStack.lean) and [top-weight tests](tests/AtlasGermTate.lean)
-show the hypotheses and indexing. Curves and graph complexes stay downstream.
+show the hypotheses and indexing. Moduli spaces of curves and their graph complexes stay downstream.
 
 ## Build
 
 The project uses Lean 4.36.0. The [Lake manifest](lake-manifest.json) pins
 mathlib and AxiomMath/Stacks. From the repository root, build the public
-overview and run the example.
+overview and run the [boundary application](tests/Main.lean).
 
 ```sh
 lake build StackMHS.Main
 lake env lean tests/Main.lean
 ```
 
+The worked examples have a separate build target.
+
+```sh
+lake build examples
+lake env lean tests/CurveExamples.lean
+```
+
 The full dependency graph is large. For the linear library alone, use
 `lake build StackMHS.Hodge.Basic`. The core import is `StackMHS`, and
 `StackMHS.Stacks` adds the algebraic stack and orbit-space results.
-To run every regression test after building the overview, use
+To run every regression test after building the overview and examples, use
 
 ```sh
 lake env bash -c 'for test in tests/*.lean; do lean "$test" || exit 1; done'

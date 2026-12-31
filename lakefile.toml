@@ -13,3 +13,7 @@ rev = "ea58435651f8d008abd1b5ec5e534e75a56957bb"
 
 [[lean_lib]]
 name = "StackMHS"
+
+[[lean_lib]]
+name = "examples"
+globs = ["examples.+"]
