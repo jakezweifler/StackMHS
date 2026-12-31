@@ -1,7 +1,7 @@
 # Weights on the first cohomology of curves
 
 All three examples use [rational singular cohomology](../StackMHS/Betti/Classical/Basic.lean)
-of the complex points with their analytic topology. In Lean, `H1 X` is the
+of the complex points with their analytic topology. In Lean, [`H1 X`](../StackMHS/Hodge/ClassicalFirst.lean) is the
 [mixed Hodge structure](../StackMHS/Hodge/Classical.lean) on
 `HsingQ (TopCat.of (points X)) 1`. The function `multiplicity X k` gives
 the dimension of its weight-$k$ graded piece.
@@ -100,9 +100,21 @@ line. The punctures remain in weight two, exactly as on the normalization.
 
 ## Proof dependencies
 
-[FinitePair.lean](FinitePair.lean) contains the shared finite-set and
-filtration calculations. The examples use the library's
-[scheme duality](../StackMHS/Duality/Filtered.lean),
+[FinitePair.lean](FinitePair.lean) re-exports the notation and earlier example names.
+To use the results directly, import the corresponding library module.
+
+* [ClassicalFirst](../StackMHS/Hodge/ClassicalFirst.lean) gives the three-grade
+  dimension formula on singular cohomology and the type of the top grade.
+* [FinitePair](../StackMHS/Boundary/FinitePair.lean) uses exactness on each
+  weight step of the relative sequence. It also identifies the grade-one
+  projection for a smooth projective ambient scheme.
+* [OpenCurve](../StackMHS/Boundary/OpenCurve.lean) proves the two graded
+  isomorphisms for the open complement.
+* [PointExcision](../StackMHS/Boundary/PointExcision.lean) treats any finite
+  fiber over a point. The two-branch sign calculation stays in the nodal example.
+
+These modules use the library's
+[scheme duality](../StackMHS/Duality/Relative.lean),
 [component calculation](../StackMHS/Boundary/PairComponents.lean) and
 [projective line and loop comparison](../StackMHS/Geometry/PD/Line.lean).
 The last file is a port from OpenAI. See the

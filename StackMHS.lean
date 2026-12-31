@@ -23,6 +23,8 @@ public import StackMHS.Boundary.AtlasTestDetection
 public import StackMHS.Geometry.OrbitGood
 public import StackMHS.Geometry.OrbitTest
 public import StackMHS.Hodge.Classical
+public import StackMHS.Boundary.OpenCurve
+public import StackMHS.Boundary.PointExcision
 
 /-!
 # StackMHS

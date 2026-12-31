@@ -123,24 +123,13 @@ theorem weight_one_bot : (H1 (Gm ℂ)).W 1 = ⊥ := by
       from top_dimension] at h
   exact Submodule.finrank_eq_zero.mp (by omega)
 
-theorem weight_two_top : (H1 (Gm ℂ)).W 2 = ⊤ := by
-  rw [H1, classicalMHS, MHS.transport_W, show (schemeMHS s (↑(1 : ℕ)) (Gm ℂ)).W 2 = ⊤ from
-    (scheme_weights s 1 _).2, Submodule.map_top, LinearMap.range_eq_top.mpr
-    (Singular.cohomEquiv _ _).symm.surjective]
+theorem weight_two_top : (H1 (Gm ℂ)).W 2 = ⊤ :=
+  Betti.First.weight_two_top _
 
 /-- Projection H¹ → gr² is invertible, with its mixed Hodge structure. -/
 def projectionIso :
-    MHSCat.of (H1 (Gm ℂ)) ≅ MHSCat.of ((H1 (Gm ℂ)).grWeight 2) := by
-  let M := H1 (Gm ℂ)
-  let p := M.projectTopWeight 2 weight_two_top
-  have hinj : Function.Injective p.toLinearMap := by
-    intro x y h
-    have hp := (MHS.weightProjection_bijective_of_bot M 2 weight_one_bot).injective
-    exact congrArg Subtype.val (hp (a₁ := ⟨x, weight_two_top.ge Submodule.mem_top⟩)
-      (a₂ := ⟨y, weight_two_top.ge Submodule.mem_top⟩) h)
-  have := MHSCat.isIso_of_bijective (MHSCat.ofHom p)
-    ⟨hinj, M.projectTopWeight_surjective 2 weight_two_top⟩
-  exact asIso (MHSCat.ofHom p)
+    MHSCat.of (H1 (Gm ℂ)) ≅ MHSCat.of ((H1 (Gm ℂ)).grWeight 2) :=
+  MHS.projectionIso _ 2 weight_one_bot weight_two_top
 
 /-- The top-weight line on rational singular cohomology is ℚ(−1). -/
 def topWeight :

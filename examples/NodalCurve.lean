@@ -1,6 +1,7 @@
 module
 
 public import examples.PuncturedCurve
+public import StackMHS.Boundary.PointExcision
 
 /-!
 # Two punctures and a nonseparating node
@@ -25,7 +26,8 @@ namespace StackMHS.Examples.NodalCurve
 
 local notation "s" => RingHom.id ℂ
 
-abbrev pointScheme := SFT.base (Sp ℂ)
+open StackMHS.Boundary
+export StackMHS.Boundary.PointExcision (pointScheme)
 
 variable {C U E : SchFT ℂ} (a : E ⟶ U) (v : pointScheme ⟶ C) (ν : U ⟶ C)
 
@@ -35,27 +37,7 @@ local instance (i : ℤ) : FiniteDimensional ℚ (cohom ℚ (points pointScheme)
 local instance (i : ℤ) : FiniteDimensional ℚ (relCohom ℚ (v.an (Sp.pt s)) i) :=
   finiteRelCohom (Sp.pt s) i v
 
-/-- The relative projection H¹(C, {node}) → H¹(C) is an isomorphism.
-Constants restrict surjectively to the node and a point has no H¹. -/
-def forgetNode : MHSCat.of (relativeMHS s 1 v) ≅ MHSCat.of (schemeMHS s 1 C) := by
-  let x : points pointScheme := SFT.basePt (Sp.pt s)
-  have : PathConnectedSpace (points pointScheme) :=
-    ⟨⟨x⟩, fun y z => by rw [Subsingleton.elim y z]⟩
-  have onto : Function.Surjective (singularPull s 0 v).toLinearMap := by
-    intro y
-    refine ⟨constClass _ (value x y), ?_⟩
-    exact (pullH_constClass ℚ (v.an (Sp.pt s)) _).trans (constClass_value x y)
-  have hi : Function.Injective (relativeProjection s 1 v).toLinearMap := by
-    rw [← LinearMap.ker_eq_bot, ← le_bot_iff]
-    intro y hy
-    obtain ⟨c, rfl⟩ := ((relative_exact s 0 v rfl).2.2 y).mp hy
-    obtain ⟨d, rfl⟩ := onto c
-    exact (relative_exact s 0 v rfl).2.1.apply_apply_eq_zero d
-  have := discrete_h1 (points pointScheme)
-  have hs : Function.Surjective (relativeProjection s 1 v).toLinearMap :=
-    fun y => ((relative_exact s 1 v rfl).1 y).mp (Subsingleton.elim _ _)
-  have := MHSCat.isIso_of_bijective (MHSCat.ofHom (relativeProjection s 1 v)) ⟨hi, hs⟩
-  exact asIso (MHSCat.ofHom (relativeProjection s 1 v))
+abbrev forgetNode := PointExcision.forgetPoint v
 
 variable [IsClosedImmersion a.hom] (exc : IsProperExcision v.hom ν.hom)
     (overNode : ν.hom ⁻¹' Set.range v.hom ⊆ Set.range a.hom)
@@ -66,8 +48,7 @@ Proper excision compares the two pairs. Forgetting the one-point boundary
 on C gives the stated isomorphism. -/
 def normalizationIso :
     MHSCat.of (H1 C) ≅ MHSCat.of (relativeMHS s 1 a) :=
-  classicalIso s 1 C ≪≫ (forgetNode v).symm ≪≫
-    relativeProperIso s 1 a v ν E.toBase exc overNode square
+  PointExcision.relativeIso a v ν exc overNode square
 
 variable (branches : points E ≃ Fin 2)
 
@@ -75,24 +56,7 @@ include exc overNode square branches in
 /-- The pullback along the actual normalization is surjective. -/
 theorem pull_surjective : Function.Surjective (classicalPull s 1 ν).toLinearMap := by
   have : Finite (points E) := Finite.of_equiv _ branches.symm
-  have := discrete_h1 (points E)
-  have hq : Function.Surjective (relativeProjection s 1 a).toLinearMap :=
-    fun y => ((relative_exact s 1 a rfl).1 y).mp (Subsingleton.elim _ _)
-  have hp : Function.Surjective (relativePull s 1 a v ν E.toBase square).toLinearMap :=
-    ((MHSCat.isIso_iff_bijective _).mp
-      (relativeProper_isIso s 1 a v ν E.toBase square exc overNode)).surjective
-  let e := Singular.cohomEquiv (TopCat.of (points U)) 1
-  let d := Singular.cohomEquiv (TopCat.of (points C)) 1
-  intro y
-  obtain ⟨x, hx⟩ := hq (e y)
-  obtain ⟨z, rfl⟩ := hp x
-  have h := DFunLike.congr_fun
-    (congrArg MHS.Hom.toLinearMap (relativeProjection_natural s 1 a v ν E.toBase square)) z
-  refine ⟨d.symm (relativeProjection s 1 v z), e.injective ?_⟩
-  rw [classicalPull_linear, Singular.cohomEquiv_natural]
-  change pullH ℚ _ _ (d (d.symm _)) = e y
-  rw [LinearEquiv.apply_symm_apply]
-  exact h.symm.trans hx
+  exact PointExcision.pull_surjective a v ν exc overNode square
 
 variable [PathConnectedSpace (points U)]
 
@@ -102,31 +66,20 @@ line. It comes from the two values on E modulo the diagonal constants. -/
 theorem step (k : ℤ) (hk : 0 ≤ k) :
     finrank ℚ ((H1 C).W k) = finrank ℚ ((H1 U).W k) + 1 := by
   have : Finite (points E) := Finite.of_equiv _ branches.symm
-  have e := weight_rank_iso (normalizationIso a v ν exc overNode square) k
-  change finrank ℚ ((H1 C).W k) = finrank ℚ ((relativeMHS s 1 a).W k) at e
-  rw [e, finite_pair_rank a k hk, Nat.card_congr branches, Nat.card_fin, classical_rank]
+  simpa only [Nat.card_congr branches, Nat.card_fin] using
+    PointExcision.step a v ν exc overNode square k hk
 
 include exc overNode square branches in
 theorem positive_rank (k : ℤ) (hk : 0 < k) :
     multiplicity C k = multiplicity U k := by
-  have e := graded_rank (H1 C) k
-  rw [step a v ν exc overNode square branches _ (show 0 ≤ k - 1 by omega),
-    step a v ν exc overNode square branches _ hk.le] at e
-  have h := graded_rank (H1 U) k
-  unfold multiplicity
-  omega
+  have : Finite (points E) := Finite.of_equiv _ branches.symm
+  exact PointExcision.positive_rank a v ν exc overNode square k hk
 
 /-- The positive grades are identified as Hodge structures by ν*. -/
 def positiveIso (k : ℤ) (hk : 0 < k) :
     MHSCat.of ((H1 C).grWeight k) ≅ MHSCat.of ((H1 U).grWeight k) := by
-  let f := classicalPull s 1 ν
-  have surj : Function.Surjective (f.grWeightHom k).toLinearMap :=
-    Filtered.graded_surjective f.isStrictW
-      (pull_surjective a v ν exc overNode square branches) k
-  have inj := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (positive_rank a v ν exc overNode square branches k hk)).mpr surj
-  have := MHSCat.isIso_of_bijective (MHSCat.ofHom (f.grWeightHom k)) ⟨inj, surj⟩
-  exact asIso (MHSCat.ofHom (f.grWeightHom k))
+  have : Finite (points E) := Finite.of_equiv _ branches.symm
+  exact PointExcision.positiveIso a v ν exc overNode square k hk
 
 variable {D X : SchFT ℂ} {b : D ⟶ X} {j : U ⟶ X}
     [Smooth X.π] [IsProjective X.π] (pair : SFT.TruePair b j) (dimX : ∀ x, X.π.rdim x = 1)
@@ -135,23 +88,8 @@ include exc overNode square branches pair in
 /-- The kernel of normalization is precisely the graph contribution W₀. -/
 theorem loop_kernel :
     LinearMap.ker (classicalPull s 1 ν).toLinearMap = (H1 C).W 0 := by
-  have h₀ := PuncturedCurve.weight_zero pair
-  have h₁ := step a v ν exc overNode square branches 0 le_rfl
-  have h₂ := step a v ν exc overNode square branches 2 (by decide)
-  let f := classicalPull s 1 ν
-  have le : (H1 C).W 0 ≤ LinearMap.ker f.toLinearMap := by
-    intro x hx
-    exact (Submodule.finrank_eq_zero.mp h₀).le (f.mapW 0 ⟨x, hx, rfl⟩)
-  have e := f.toLinearMap.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr (pull_surjective a v ν exc overNode square branches),
-    finrank_top] at e
-  rw [← classical_total, ← classical_total] at h₂
-  have hker : finrank ℚ (LinearMap.ker f.toLinearMap) = 1 := by
-    change finrank ℚ (HsingQ (TopCat.of (points U)) 1) + finrank ℚ (LinearMap.ker f.toLinearMap) =
-      finrank ℚ (HsingQ (TopCat.of (points C)) 1) at e
-    omega
-  rw [h₀] at h₁
-  exact (Submodule.eq_of_le_of_finrank_eq le (h₁.trans hker.symm)).symm
+  have : Finite (points E) := Finite.of_equiv _ branches.symm
+  exact PointExcision.kernel a v ν exc overNode square (PuncturedCurve.weight_zero pair)
 
 section Loop
 
@@ -289,14 +227,13 @@ theorem genus_two [PathConnectedSpace (points X)] [Finite (points D)]
     (twoLegs : Nat.card (points D) = 2) :
     multiplicity C 0 = 1 ∧ multiplicity C 1 = 2 ∧ multiplicity C 2 = 1 ∧
       finrank ℚ (HsingQ (TopCat.of (points C)) 1) = 4 := by
-  obtain ⟨_, h₁, h₂, total⟩ := PuncturedCurve.weights pair dimX 1 2 genusOne twoLegs
-  refine ⟨?_, (positive_rank a v ν exc overNode square branches 1 (by decide)).trans h₁,
-    (positive_rank a v ν exc overNode square branches 2 (by decide)).trans h₂, ?_⟩
-  · have e := graded_rank (H1 C) 0
-    rw [show (0 : ℤ) - 1 = -1 by rfl, classical_negative, add_zero,
-      step a v ν exc overNode square branches 0 le_rfl, PuncturedCurve.weight_zero pair] at e
-    exact e
-  · rw [classical_total, step a v ν exc overNode square branches 2 (by decide),
-      ← classical_total, total]
+  obtain ⟨_, h₁, h₂, _⟩ := PuncturedCurve.weights pair dimX 1 2 genusOne twoLegs
+  have loop : multiplicity C 0 = 1 := by
+    rw [Betti.First.multiplicity_zero, step a v ν exc overNode square branches 0 le_rfl,
+      PuncturedCurve.weight_zero pair]
+  have vertex := (positive_rank a v ν exc overNode square branches 1 (by decide)).trans h₁
+  have legs := (positive_rank a v ν exc overNode square branches 2 (by decide)).trans h₂
+  refine ⟨loop, vertex, legs, ?_⟩
+  rw [Betti.First.finrank_eq_sum, loop, vertex, legs]
 
 end StackMHS.Examples.NodalCurve

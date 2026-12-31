@@ -60,7 +60,7 @@ end Examples
 #print axioms StackMHS.Descent.Groupoid.evaluation
 #print axioms mapPoint_natural
 #print axioms mapDiagram
-#print axioms nerveMap
+#print axioms StackMHS.Descent.Groupoid.nerveMap
 #print axioms nerveMap_objects
 #print axioms nerveMap_arrows
 #print axioms StackMHS.Descent.Groupoid.map_ext

@@ -1,6 +1,8 @@
 module
 
-import StackMHS.Hodge.Classifying
+public import StackMHS.Hodge.Classifying
+
+public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry StackMHS
 open StackMHS.FiniteAction StackMHS.SFTStack
@@ -20,19 +22,22 @@ open StackMHS.FiniteAction StackMHS.SFTStack
 #print axioms classifyingZero
 #print axioms classifying_vanish
 
-noncomputable section
+namespace StackMHS.Examples.ClassifyingS3
 
 universe w
 
 variable {B : BigFppfSite.{0}} (hS : B.Contains (Sp ℂ))
 
 /-- The stabilizer of the single point is the full nonabelian group S₃. -/
-example :
+noncomputable def degreeZero :
     H (RingHom.id ℂ) 0 (classifying.{w} (Equiv.Perm (Fin 3)) hS) ≅ MHSCat.of (MHS.tate 0) :=
   classifyingZero (Equiv.Perm (Fin 3)) (RingHom.id ℂ) hS
 
-example :
+theorem degreeTwo :
     IsZero (H (RingHom.id ℂ) 2 (classifying.{w} (Equiv.Perm (Fin 3)) hS)) :=
   classifying_vanish (Equiv.Perm (Fin 3)) (RingHom.id ℂ) hS (by decide)
 
-end
+#print axioms degreeZero
+#print axioms degreeTwo
+
+end StackMHS.Examples.ClassifyingS3
